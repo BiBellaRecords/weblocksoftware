@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>WEBOT IA | Automatización Comercial con Inteligencia Artificial</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ft: {
+                            black: '#000000',
+                            dark: '#0A0A0C',
+                            card: '#121216',
+                            cardlight: '#18181F',
+                            border: '#262630',
+                            blue: '#0052FF',
+                            bluehover: '#0041CC',
+                            accent: '#00F5A0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            /* Variables de configuración para animaciones de fondo */
+            --bg-glow-opacity: 0.3;
+            --particle-speed: 0.3;
+            --particle-opacity: 0.35;
+            --beam-speed: 12s;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0C;
+            color: #F3F4F6;
+            font-size: 17px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .fintech-glass-dark {
+            background: rgba(18, 18, 22, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(38, 38, 48, 0.8);
+        }
+        .blue-gradient-btn {
+            background: linear-gradient(135deg, #0052FF 0%, #0036B3 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .blue-gradient-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transform: rotate(30deg) translateY(-100%);
+            transition: transform 0.6s ease;
+        }
+        .blue-gradient-btn:hover::after {
+            transform: rotate(30deg) translateY(100%);
+        }
+        .blue-gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 82, 255, 0.5);
+        }
+
+        /* Personalización de barra deslizante */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: #262630;
+            border-radius: 8px;
+            height: 10px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #0052FF;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 82, 255, 1);
+            border: 2px solid #FFFFFF;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 22px rgba(0, 82, 255, 1);
+        }
+
+        /* TEXT SHIMMER & GLOW ANIMATION */
+        .text-glow-animated {
+            background: linear-gradient(90deg, #0052FF, #00F5A0, #60A5FA, #0052FF);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 6s ease infinite;
+        }
+        @keyframes shimmerText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* BACKGROUND GRID PATTERN & ANIMATED BEAMS */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .grid-beam-horizontal {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 82, 255, 0.8), rgba(0, 245, 160, 0.8), transparent);
+            opacity: 0.6;
+            animation: beamMoveY var(--beam-speed) ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .grid-beam-vertical {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, rgba(0, 82, 255, 0.7), transparent);
+            opacity: 0.5;
+            animation: beamMoveX 16s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes beamMoveY {
+            0% { top: 10%; }
+            100% { top: 90%; }
+        }
+        @keyframes beamMoveX {
+            0% { left: 15%; }
+            100% { left: 85%; }
+        }
+
+        /* ORB GLOW ANIMATIONS SUAVES */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            opacity: var(--bg-glow-opacity);
+            animation: orbFloat 12s ease-in-out infinite alternate;
+        }
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 25px) scale(1.08); }
+        }
+
+        /* SPOTLIGHT CARD HOVER EFFECT */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            top: var(--mouse-y, -100px);
+            left: var(--mouse-x, -100px);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(0, 82, 255, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+            border-radius: 50%;
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+        .spotlight-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 82, 255, 0.6);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 82, 255, 0.15);
+        }
+
+        /* ANIMACIÓN DE SELECCIÓN DE PLANES AL HACER CLIC / TOCAR */
+        .plan-card {
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .plan-card:hover {
+            transform: translateY(-6px) scale(1.01);
+        }
+        .plan-card.active-plan {
+            border-color: #0052FF !important;
+            box-shadow: 0 0 35px rgba(0, 82, 255, 0.4), 0 12px 30px rgba(0, 0, 0, 0.8) !important;
+        }
+        .plan-card-click-anim {
+            animation: planClickBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes planClickBounce {
+            0% { transform: scale(0.96); }
+            50% { transform: scale(1.04); box-shadow: 0 0 40px rgba(0, 82, 255, 0.7); }
+            100% { transform: scale(1.02); }
+        }
+
+        /* SCROLL REVEAL UTILITIES */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TYPING ANIMATION FOR CHAT DEMO */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* APP MÓVIL: oculto temporalmente. Para volver a mostrarlo,
+           quitá la clase app-movil-hidden de los elementos correspondientes. */
+        .app-movil-hidden {
+            display: none !important;
+        }
+
+        /* LOGO NEON GLOW */
+        .logo-glow {
+            text-shadow: 0 0 15px rgba(0, 82, 255, 0.8);
+        }
+
+        /* ANIMACIÓN PIXAR PARA EL LOGO WEBOT IA */
+        .pixar-letter {
+            display: inline-block;
+            transform-origin: bottom center;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pixarWave 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+            animation-delay: calc(var(--i) * 0.12s);
+        }
+
+        @keyframes pixarWave {
+            0%, 100% {
+                transform: translateY(0) scale(1, 1) rotate(0deg);
+            }
+            8% {
+                transform: translateY(-11px) scale(0.88, 1.18) rotate(-4deg);
+            }
+            15% {
+                transform: translateY(3px) scale(1.12, 0.88) rotate(3deg);
+            }
+            20% {
+                transform: translateY(-3px) scale(0.97, 1.03) rotate(-1deg);
+            }
+            25% {
+                transform: translateY(0) scale(1, 1) rotate(0deg);
+            }
+        }
+
+        .pixar-logo:hover .pixar-letter {
+            animation: pixarJump 0.85s cubic-bezier(0.28, 0.84, 0.42, 1) infinite !important;
+            animation-delay: calc(var(--i) * 0.07s) !important;
+        }
+
+        @keyframes pixarJump {
+            0%, 100% {
+                transform: translateY(0) scale(1, 1) rotate(0deg);
+            }
+            18% {
+                transform: translateY(4px) scale(1.22, 0.78);
+            }
+            45% {
+                transform: translateY(-18px) scale(0.82, 1.22) rotate(-5deg);
+            }
+            65% {
+                transform: translateY(-15px) scale(0.95, 1.05) rotate(4deg);
+            }
+            82% {
+                transform: translateY(2px) scale(1.1, 0.9);
+            }
+        }
+    
+        .demo-chip { border: 1px solid rgba(59,130,246,.35); color: #bfdbfe; background: rgba(37,99,235,.10); border-radius: 999px; padding: 7px 12px; font-size: 11px; transition: .2s; }
+        .demo-chip:hover { background: rgba(37,99,235,.24); border-color: rgba(59,130,246,.7); color: white; }
+        .demo-user-bubble { max-width: 88%; margin-left: auto; border-radius: 16px 16px 4px 16px; background: linear-gradient(135deg,#0755db,#0878e8); color: white; padding: 11px 14px; font-size: 13px; overflow-wrap: anywhere; }
+        .demo-bot-bubble { max-width: 88%; border-radius: 16px 16px 16px 4px; background: #1b1b23; border: 1px solid rgba(255,255,255,.06); color: #f1f5f9; padding: 11px 14px; font-size: 13px; overflow-wrap: anywhere; }
+        .demo-bot-label { color: #22d3ee; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+</style>
+</head>
+<body class="antialiased selection:bg-ft-blue selection:text-white relative bg-black">
+
+    <!-- BARRA SUPERIOR PROMOCIONAL ANIMADA -->
+    <div class="bg-black border-b border-ft-border text-slate-200 py-3 px-4 text-center text-sm sm:text-base font-medium relative z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+            <span class="bg-ft-blue/20 text-blue-400 border border-ft-blue/40 text-xs sm:text-sm px-3 py-1 rounded-full font-bold animate-pulse flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-ft-blue inline-block"></span> OFERTA ESPECIAL
+            </span>
+            <span>Automatizá la atención de tu negocio desde solo <strong class="text-white font-bold">$65 USD/mes</strong></span>
+            <a href="#planes" class="text-blue-400 hover:text-white font-bold underline ml-1 transition-colors">Ver Planes &rarr;</a>
+        </div>
+    </div>
+
+    <!-- NAVBAR WEBOT IA CON GLASS EFFECT Y SHADOW -->
+    <nav class="sticky top-0 z-50 bg-ft-dark/80 backdrop-blur-xl border-b border-ft-border py-4 px-4 sm:px-8 transition-all duration-300 shadow-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- LOGO CON ANIMACIÓN ESTILO PIXAR -->
+            <a href="#" class="flex items-center gap-2 group pixar-logo py-1">
+                <span class="text-2xl sm:text-3xl font-heading font-black tracking-tight text-white flex items-center select-none">
+                    <span class="pixar-letter" style="--i:0">W</span>
+                    <span class="pixar-letter" style="--i:1">E</span>
+                    <span class="pixar-letter" style="--i:2">B</span>
+                    <span class="pixar-letter" style="--i:3">O</span>
+                    <span class="pixar-letter" style="--i:4">T</span>
+                    <span class="w-2.5 inline-block"></span>
+                    <span class="pixar-letter text-ft-blue font-black logo-glow" style="--i:5">I</span>
+                    <span class="pixar-letter text-ft-blue font-black logo-glow" style="--i:6">A</span>
+                </span>
+            </a>
+
+            <!-- ENLACES CON ANIMACIÓN HOVER -->
+            <div class="hidden lg:flex items-center gap-8 text-base font-semibold text-slate-300">
+                <a href="#simulador" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">Simulador</a>
+                <a href="#demostracion" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">IA Adaptativa</a>
+                <a href="#rubros" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">Rubros</a>
+                <a href="#planes" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">Planes y Precios</a>
+                <a href="#app-movil" class="app-movil-hidden hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">App Móvil</a>
+            </div>
+
+            <!-- CTA HEADER -->
+            <div class="flex items-center gap-3">
+                <a href="#planes" class="blue-gradient-btn text-white font-bold py-3 px-6 rounded-xl text-sm sm:text-base shadow-md">
+                    Comenzar por $65 USD
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION CON LUZ FUTURISTA, CANVAS Y GRID BEAMS DE FONDO -->
+    <section class="pt-16 pb-20 md:pt-24 md:pb-28 border-b border-ft-border relative overflow-hidden bg-black bg-grid-pattern">
+        
+        <!-- ELEMENTOS ANIMADOS DE FONDO (Glow Orbs & Light Beams) -->
+        <div class="glow-orb bg-ft-blue w-96 h-96 -top-20 -left-20"></div>
+        <div class="glow-orb bg-emerald-500 w-80 h-80 top-1/2 -right-20" style="animation-delay: -5s;"></div>
+        <div class="grid-beam-horizontal"></div>
+        <div class="grid-beam-vertical"></div>
+
+        <!-- PARTICULAS Y NODOS CANVAS IA EN EL FONDO -->
+        <canvas id="particles-canvas" class="absolute inset-0 pointer-events-none z-0 opacity-50"></canvas>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center reveal active">
+                
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ft-card/90 border border-ft-border text-xs sm:text-sm font-bold text-blue-400 mb-6 backdrop-blur-md shadow-xl hover:border-ft-blue/50 transition-all">
+                    <span class="w-2.5 h-2.5 rounded-full bg-ft-blue animate-ping"></span>
+                    <span>Desarrollado por Weblock Company LLC</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6 tracking-tight">
+                    Automatizá tus chats con <span class="text-glow-animated">Inteligencia Artificial</span> en tiempo real.
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-300 font-normal mb-8 leading-relaxed max-w-3xl mx-auto">
+                    Aumentá tus ventas con una IA de última generación desarrollada para adaptarse al contexto en tiempo real y responder de manera completamente natural a tus clientes por WhatsApp.
+                </p>
+
+                <!-- CALLOUT DE ACCESO INICIAL SPOTLIGHT -->
+                <div class="spotlight-card p-6 rounded-2xl bg-ft-card/90 backdrop-blur-md border border-ft-border mb-10 max-w-2xl mx-auto text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xl">
+                    <div>
+                        <div class="text-xs font-bold text-ft-blue uppercase tracking-wider">Plan Básico Estándar</div>
+                        <div class="text-xl font-heading font-bold text-white mt-0.5">Canal de WhatsApp incluido por $65 USD/mes</div>
+                        <div class="text-sm text-slate-400 mt-1">4.000 respuestas IA • Links de Pago • Agendamiento</div>
+                    </div>
+                    <a href="#planes" class="blue-gradient-btn text-white text-sm font-bold py-3 px-5 rounded-xl flex-shrink-0 w-full sm:w-auto text-center shadow-lg">
+                        Probar Ahora
+                    </a>
+                </div>
+
+                <!-- BOTONES CTA PRINCIPALES -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#planes" class="w-full sm:w-auto px-8 py-4 blue-gradient-btn text-white font-bold rounded-xl text-base sm:text-lg shadow-xl flex items-center justify-center gap-3 group">
+                        <i class="fa-solid fa-bolt group-hover:rotate-12 transition-transform text-amber-300"></i>
+                        <span>Activar Plan Básico ($65 USD)</span>
+                    </a>
+                    <a href="#simulador" class="w-full sm:w-auto px-8 py-4 bg-ft-card hover:bg-ft-border text-slate-200 font-semibold rounded-xl text-base sm:text-lg border border-ft-border transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3 shadow-md">
+                        <i class="fa-solid fa-calculator text-ft-blue"></i>
+                        <span>Calcular tus Ventas Estimadas</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR INTERACTIVO DE FACTURACIÓN -->
+    <section id="simulador" class="py-20 bg-ft-card border-b border-ft-border relative overflow-hidden bg-grid-pattern">
+        
+        <div class="grid-beam-horizontal" style="animation-delay: -6s;"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-ft-blue font-bold text-xs sm:text-sm uppercase tracking-widest">Simulador de Ingresos B2B</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white mt-2">
+                    ¿Cuánto más facturarías sumando WEBOT IA?
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mt-3">
+                    Ajustá los valores de tu negocio y descubrí el incremento directo al no dejar clientes sin respuesta.
+                </p>
+            </div>
+
+            <div class="spotlight-card bg-black p-6 sm:p-10 rounded-2xl border border-ft-border shadow-2xl reveal">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    
+                    <!-- Slider 1: Facturación Actual -->
+                    <div class="bg-ft-dark p-5 rounded-xl border border-ft-border hover:border-ft-blue/50 transition">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="text-sm font-bold text-slate-200 uppercase">Facturación Actual Mensual:</label>
+                            <span id="label-revenue" class="text-2xl font-heading font-extrabold text-white transition-all">$5.000 USD</span>
+                        </div>
+                        <input type="range" id="input-revenue" min="1000" max="50000" step="1000" value="5000" class="w-full cursor-pointer">
+                        <span class="text-xs text-slate-400 block mt-2">Arrastrá para ajustar tu facturación mensual estimada</span>
+                    </div>
+
+                    <!-- Slider 2: Ticket Promedio -->
+                    <div class="bg-ft-dark p-5 rounded-xl border border-ft-border hover:border-ft-blue/50 transition">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="text-sm font-bold text-slate-200 uppercase">Ticket Promedio por Cliente:</label>
+                            <span id="label-ticket" class="text-2xl font-heading font-extrabold text-ft-blue transition-all">$50 USD</span>
+                        </div>
+                        <input type="range" id="input-ticket" min="10" max="500" step="10" value="50" class="w-full cursor-pointer">
+                        <span class="text-xs text-slate-400 block mt-2">Valor promedio de compra por cada cliente</span>
+                    </div>
+
+                </div>
+
+                <!-- RESULTADOS DE FACTURACIÓN -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center border-t border-ft-border pt-8">
+                    
+                    <!-- Facturación Sin Webot -->
+                    <div class="p-5 rounded-xl bg-ft-dark border border-ft-border transition-all hover:scale-105">
+                        <div class="text-xs font-bold text-slate-400 uppercase mb-2">Facturación Sin IA</div>
+                        <div id="res-current" class="text-2xl sm:text-3xl font-heading font-black text-slate-300 transition-all">$5.000 USD</div>
+                        <div class="text-xs text-slate-500 mt-2">Pierde ventas por demoras en la respuesta</div>
+                    </div>
+
+                    <!-- Nueva Facturación Con WEBOT IA -->
+                    <div class="p-5 rounded-xl bg-ft-dark border-2 border-ft-blue relative overflow-hidden transition-all hover:scale-105 shadow-lg shadow-ft-blue/10">
+                        <span class="absolute top-0 right-0 bg-ft-blue text-white text-[10px] font-bold px-2 py-1 rounded-bl">PLAN $65 USD</span>
+                        <div class="text-xs font-bold text-ft-blue uppercase mb-2">Nueva Facturación Estimada</div>
+                        <div id="res-projected" class="text-3xl sm:text-4xl font-heading font-black text-white transition-all text-glow-animated">$6.400 USD</div>
+                        <div id="res-increase" class="text-xs sm:text-sm text-emerald-400 font-bold mt-2">+$1.400 USD adicionales/mes</div>
+                    </div>
+
+                    <!-- Beneficio Neto Mensual -->
+                    <div class="bg-ft-blue p-5 rounded-xl text-white flex flex-col justify-center items-center shadow-xl transition-all hover:scale-105">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-100 mb-1">Ganancia Neta Adicional</div>
+                        <div id="res-profit" class="text-3xl sm:text-4xl font-heading font-black transition-all">+$1.335 USD</div>
+                        <div class="text-xs text-blue-100 mt-2">Descontando la suscripción ($65 USD)</div>
+                    </div>
+
+                </div>
+
+                <div class="mt-8 text-center bg-ft-dark p-4 rounded-xl border border-ft-border">
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        <i class="fa-solid fa-circle-info text-ft-blue mr-1"></i>
+                        El cálculo proyecta la recuperación estimada de un <strong>28% de prospectos perdidos</strong> gracias a la velocidad de respuesta inmediata y la secuencia de correos automáticos.
+                    </p>
+                    <a href="#planes" class="inline-block mt-3 text-sm font-bold text-ft-blue hover:underline transition-all hover:translate-x-1">
+                        Aprovechá este rendimiento activando el Plan Básico ($65 USD) &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- IA ADAPTATIVA -->
+    <section id="demostracion" class="py-20 relative bg-black border-b border-ft-border overflow-hidden bg-grid-pattern">
+        <div class="glow-orb bg-ft-blue w-96 h-96 top-1/4 -right-20"></div>
+        <div class="grid-beam-vertical" style="animation-delay: -8s;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-ft-card text-ft-blue text-xs sm:text-sm font-bold uppercase mb-4 border border-ft-border">
+                    <i class="fa-solid fa-brain animate-pulse"></i> Inteligencia Artificial Real
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white leading-tight">
+                    Responde de manera natural y <span class="text-glow-animated">adaptada al contexto</span>.
+                </h2>
+                <p class="text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
+                    No es un bot rígido de menús numéricos. WEBOT IA utiliza modelos avanzados desarrollados por <strong>Weblock Company LLC</strong> que interpretan las preguntas del usuario, resuelven dudas complejas y ayudan a cerrar la venta al instante.
+                </p>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-ft-card border border-ft-border hover:border-ft-blue/50 transition">
+                        <h4 class="font-bold text-white text-base flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-ft-blue"></i> Razonamiento en Tiempo Real
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Comprende objeciones y responde de forma coherente según la información de tu negocio.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ft-card border border-ft-border hover:border-ft-blue/50 transition">
+                        <h4 class="font-bold text-white text-base flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-ft-blue"></i> Agendamiento y Links de Pago
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Coordina turnos directamente y envía botones de cobro en medio de la conversación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO POR WHATSAPP: no modifica el panel ni el servidor de WEBOT -->
+    <section id="bot-de-prueba" class="py-20 bg-ft-card border-b border-ft-border relative overflow-hidden bg-grid-pattern">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+                <span class="text-ft-blue font-bold text-xs sm:text-sm uppercase tracking-widest">Probalo en vivo</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white mt-2">Conocé WEBOT IA</h2>
+                <p class="text-slate-300 text-base sm:text-lg mt-3">Elegí una pregunta y se abrirá WhatsApp con el mensaje listo para enviarle a nuestro asistente. Después podés seguir conversando libremente.</p>
+                <a href="https://wa.me/5492212011078?text=Hola%2C%20quiero%20probar%20WEBOT%20IA%20en%20tiempo%20real." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 mt-6 px-7 py-4 rounded-xl bg-[#25D366] hover:bg-[#1fbd5b] text-white font-extrabold shadow-xl transition transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    Probar bot en tiempo real
+                </a>
+                <p class="text-xs text-slate-500 mt-3">Se abrirá una conversación con el WhatsApp de demostración.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto spotlight-card fintech-glass-dark rounded-2xl overflow-hidden border border-ft-border shadow-2xl reveal">
+                <div class="flex items-center gap-3 px-5 py-4 bg-black border-b border-ft-border">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div>
+                        <div class="font-bold text-white">Conocé WEBOT IA</div>
+                        <div class="text-xs text-slate-400">Preguntas rápidas · Respuestas por WhatsApp</div>
+                    </div>
+                </div>
+                <div class="p-5 sm:p-7 bg-[#09090d]">
+                    <p class="text-slate-300 text-sm sm:text-base mb-5">¿Qué te gustaría preguntarle? Tocá una opción para abrir WhatsApp con la consulta ya escrita. Solo tenés que enviarla.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="https://wa.me/5492212011078?text=%C2%BFQu%C3%A9%20es%20WEBOT%3F" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-4 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400 transition">
+                            <span class="font-semibold text-white">¿Qué es WEBOT?</span><i class="fa-brands fa-whatsapp text-xl text-[#25D366] group-hover:scale-110 transition"></i>
+                        </a>
+                        <a href="https://wa.me/5492212011078?text=%C2%BFQu%C3%A9%20puede%20hacer%20WEBOT%20por%20mi%20negocio%3F" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-4 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400 transition">
+                            <span class="font-semibold text-white">¿Qué puede hacer por mi negocio?</span><i class="fa-brands fa-whatsapp text-xl text-[#25D366] group-hover:scale-110 transition"></i>
+                        </a>
+                        <a href="https://wa.me/5492212011078?text=%C2%BFC%C3%B3mo%20se%20adapta%20WEBOT%20a%20mi%20rubro%3F" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-4 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400 transition">
+                            <span class="font-semibold text-white">¿Cómo se adapta a mi rubro?</span><i class="fa-brands fa-whatsapp text-xl text-[#25D366] group-hover:scale-110 transition"></i>
+                        </a>
+                        <a href="https://wa.me/5492212011078?text=%C2%BFCu%C3%A1les%20son%20los%20canales%20disponibles%20de%20WEBOT%3F" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-4 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400 transition">
+                            <span class="font-semibold text-white">Canales disponibles</span><i class="fa-brands fa-whatsapp text-xl text-[#25D366] group-hover:scale-110 transition"></i>
+                        </a>
+                    </div>
+                    <div class="mt-6 flex items-start gap-3 rounded-xl border border-ft-border bg-black/50 p-4">
+                        <i class="fa-solid fa-circle-info text-blue-400 mt-0.5"></i>
+                        <p class="text-xs sm:text-sm text-slate-400">Al abrir WhatsApp, revisá el mensaje y presioná Enviar. Una vez que WEBOT responda, podés continuar la conversación y hacerle cualquier otra pregunta.</p>
+                    </div>
+                </div>
+                <div class="px-4 py-3 bg-black border-t border-ft-border text-center text-xs text-slate-400"><i class="fa-brands fa-whatsapp text-[#25D366] mr-1"></i> Probá la experiencia real de conversación por WhatsApp</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: ADAPTABLE A TODOS LOS RUBROS -->
+    <section id="rubros" class="py-20 bg-ft-card border-b border-ft-border relative overflow-hidden bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-ft-blue font-bold text-xs sm:text-sm uppercase tracking-widest">VERSATILIDAD TOTAL</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white mt-2">
+                    Se adapta a cualquier industria y rubro
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mt-3">
+                    WEBOT IA aprende de la información de tu negocio en minutos. No importa lo que vendas o el tipo de servicio que ofrezcas, la Inteligencia Artificial habla el lenguaje de tus clientes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rubro 1 -->
+                <div class="spotlight-card p-6 bg-black rounded-2xl border border-ft-border hover:border-ft-blue transition group reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-ft-blue group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">E-commerce & Retail</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Responde sobre stock, características de productos, costos de envío, políticas de devolución y envía links de pago para cerrar ventas al instante.
+                    </p>
+                </div>
+
+                <!-- Rubro 2 -->
+                <div class="spotlight-card p-6 bg-black rounded-2xl border border-ft-border hover:border-ft-blue transition group reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-ft-blue group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">Salud & Servicios Profesionales</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Clínicas, consultorios, abogados y contadores. Agenda turnos automáticamente, envía recordatorios y califica la urgencia de la consulta.
+                    </p>
+                </div>
+
+                <!-- Rubro 3 -->
+                <div class="spotlight-card p-6 bg-black rounded-2xl border border-ft-border hover:border-ft-blue transition group reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-ft-blue group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">Inmobiliarias & Automotor</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Filtra prospectos, responde preguntas de ubicación o ficha técnica de propiedades/vehículos y coordina visitas presenciales o test drives.
+                    </p>
+                </div>
+
+                <!-- Rubro 4 -->
+                <div class="spotlight-card p-6 bg-black rounded-2xl border border-ft-border hover:border-ft-blue transition group reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-ft-blue group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">Educación & Academias</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Cursos, institutos y mentorías. Informa temarios, horarios de cursada, promociones y guía al alumno hasta completar la inscripción.
+                    </p>
+                </div>
+
+                <!-- Rubro 5 -->
+                <div class="spotlight-card p-6 bg-black rounded-2xl border border-ft-border hover:border-ft-blue transition group reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-ft-blue group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">Gastronomía & Hotelería</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Gestiona reservas de mesas o habitaciones, envía la carta/menú digital y responde dudas sobre precios, horarios e instalaciones.
+                    </p>
+                </div>
+
+                <!-- Rubro 6 -->
+                <div class="spotlight-card p-6 bg-black rounded-2xl border border-ft-border hover:border-ft-blue transition group reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-ft-blue group-hover:text-white transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">¡Tu Negocio a Medida!</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Solo debes subir tus FAQs, catálogo o PDF de información. La IA procesa tus datos y comienza a vender tal como lo haría tu mejor comercial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PLANES Y PRECIOS CON TOGGLE MENSUAL / ANUAL Y INTERACCIÓN ANIMADA -->
+    <section id="planes" class="py-24 bg-black border-b border-ft-border relative overflow-hidden bg-grid-pattern">
+        
+        <div class="glow-orb bg-ft-blue w-96 h-96 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="grid-beam-horizontal" style="animation-delay: -3s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-ft-blue font-bold text-xs sm:text-sm uppercase tracking-widest">Suscripciones Transparentes</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white mt-2">
+                    Elegí el Plan Ideal para tu Negocio
+                </h2>
+                <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                    Sin permanencia ni gastos ocultos. Tocá cualquiera de los planes para seleccionarlo.
+                </p>
+
+                <!-- CONMUTADOR INTERACTIVO (TOGGLE MENSUAL / ANUAL) -->
+                <div class="mt-8 inline-flex items-center gap-4 bg-ft-card p-2 rounded-2xl border border-ft-border shadow-xl">
+                    <span id="label-monthly" class="text-sm font-bold text-white px-3 py-1 cursor-pointer transition-colors">Facturación Mensual</span>
+                    <button id="billing-toggle" aria-label="Cambiar a Facturación Anual" class="w-14 h-8 bg-ft-blue rounded-full p-1 transition duration-300 focus:outline-none flex items-center cursor-pointer shadow-inner">
+                        <div id="toggle-circle" class="w-6 h-6 bg-white rounded-full shadow-md transform transition duration-300"></div>
+                    </button>
+                    <span id="label-annual" class="text-sm font-bold text-slate-400 px-3 py-1 flex items-center gap-1.5 cursor-pointer transition-colors">
+                        Facturación Anual 
+                        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-extrabold px-2 py-0.5 rounded-full animate-pulse">AHORRÁ 20%</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch pt-4">
+                
+                <!-- 1. PLAN ESTÁNDAR / BÁSICO ($65 USD) -->
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="basic">
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pymes & Profesionales</div>
+                        <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Estándar / Básico</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Ideal para comercio local y servicios independientes.</p>
+
+                        <div class="my-6">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-basic" class="text-5xl font-heading font-black text-white transition-all">$65</span>
+                                <span id="unit-basic" class="text-slate-400 text-sm font-semibold transition-all">USD / mes</span>
+                            </div>
+                            <div id="period-basic" class="text-xs text-slate-400 mt-1.5 font-bold transition-all">Cobrado mensualmente</div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-xs sm:text-sm text-slate-200 mb-8 border-t border-ft-border pt-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold mt-1"></i>
+                                <span><strong>Canal incluido:</strong> WhatsApp</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Hasta <strong>4.000 respuestas IA</strong> / mes</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Agendamiento de citas y Links de pago</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Intervención en Vivo + Notificaciones Push</span>
+                            </li>
+                            <li class="app-movil-hidden flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Acceso Completo a App Móvil (iOS/Android)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Soporte Estándar</span>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <a href="#" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">
+                        Seleccionar Plan Básico
+                    </a>
+                </div>
+
+                <!-- 2. PLAN PRO ($129 USD) -->
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border active-plan relative flex flex-col justify-between shadow-2xl transition reveal z-10" data-plan="pro">
+                    <div>
+                        <div class="text-xs font-bold text-ft-blue uppercase tracking-wider">Empresas en Crecimiento</div>
+                        <h3 class="text-3xl font-heading font-extrabold text-white mt-1">Pro</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Para negocios consolidando ventas y equipos.</p>
+
+                        <div class="my-6">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-pro" class="text-5xl font-heading font-black text-white transition-all">$129</span>
+                                <span id="unit-pro" class="text-slate-400 text-sm font-semibold transition-all">USD / mes</span>
+                            </div>
+                            <div id="period-pro" class="text-xs text-slate-400 mt-1.5 font-bold transition-all">Cobrado mensualmente</div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-xs sm:text-sm text-slate-200 mb-8 border-t border-ft-border pt-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold mt-1"></i>
+                                <span><strong>Canal incluido:</strong> WhatsApp</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Hasta <strong>15.000 respuestas IA</strong> / mes</span>
+                            </li>
+                            <li class="app-movil-hidden flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span><strong>Múltiples Vendedores:</strong> Tu equipo en la App</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Intervención en Vivo instantánea</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Soporte de Configuración Preferencial</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Panel de Métricas e Ingresos en tiempo real</span>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <a href="#" class="w-full py-4 px-4 blue-gradient-btn text-white font-bold text-center text-sm sm:text-base rounded-xl shadow-lg">
+                        Adquirir Plan Pro ($129 USD)
+                    </a>
+                </div>
+
+                <!-- 3. PLAN ENTERPRISE / WEBOT PRIME ($299 USD) -->
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="enterprise">
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Franquicias & Multi-marca</div>
+                        <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Enterprise / Prime</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Para operaciones corporativas y alto volumen.</p>
+
+                        <div class="my-6">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-enterprise" class="text-5xl font-heading font-black text-white transition-all">$299</span>
+                                <span id="unit-enterprise" class="text-slate-400 text-sm font-semibold transition-all">USD / mes</span>
+                            </div>
+                            <div id="period-enterprise" class="text-xs text-slate-400 mt-1.5 font-bold transition-all">Cobrado mensualmente</div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-xs sm:text-sm text-slate-200 mb-8 border-t border-ft-border pt-6">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Hasta <strong>5 Cuentas Independientes</strong></span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Hasta <strong>50.000 respuestas IA</strong> / mes</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Respuesta ultra-rápida (Prioridad máxima)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Carga de catálogo e ingesta asistida</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Soporte VIP Directo vía WhatsApp</span>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <a href="#" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">
+                        Contratar Plan Enterprise
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN APP MÓVIL -->
+    <section id="app-movil" class="app-movil-hidden py-20 bg-ft-card border-b border-ft-border relative overflow-hidden bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-ft-blue font-bold text-xs sm:text-sm uppercase tracking-widest">TU NEGOCIO EN TU BOLSILLO</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white mt-2">
+                    Todo el control desde la App Móvil (iOS & Android)
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mt-3">
+                    WEBOT IA se gestiona completamente desde la app móvil o panel web. Llevá tu negocio a todos lados con herramientas avanzadas en tiempo real.
+                </p>
+
+                <!-- BOTONES DE DESCARGA: GOOGLE PLAY STORE Y APPLE APP STORE -->
+                <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+                    <!-- Apple App Store -->
+                    <a href="#" class="flex items-center gap-3 bg-black hover:bg-ft-cardlight border border-ft-border hover:border-ft-blue px-6 py-3.5 rounded-2xl transition-all duration-300 shadow-lg group hover:scale-105">
+                        <i class="fa-brands fa-apple text-3xl text-white group-hover:scale-110 transition-transform"></i>
+                        <div class="text-left">
+                            <div class="text-[11px] uppercase text-slate-400 font-bold leading-none">Consíguelo en el</div>
+                            <div class="text-lg font-bold text-white font-heading mt-0.5">App Store</div>
+                        </div>
+                    </a>
+                    
+                    <!-- Google Play Store -->
+                    <a href="#" class="flex items-center gap-3 bg-black hover:bg-ft-cardlight border border-ft-border hover:border-ft-blue px-6 py-3.5 rounded-2xl transition-all duration-300 shadow-lg group hover:scale-105">
+                        <i class="fa-brands fa-google-play text-2xl text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-left">
+                            <div class="text-[11px] uppercase text-slate-400 font-bold leading-none">Disponible en</div>
+                            <div class="text-lg font-bold text-white font-heading mt-0.5">Google Play</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- GRILLA DE MÓDULOS DE LA APP -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Módulo 1 -->
+                <div class="spotlight-card p-6 rounded-2xl bg-black border border-ft-border hover:border-ft-blue transition reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-xl font-bold mb-4 shadow-md">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white">1. Panel de Métricas</h3>
+                    <p class="text-sm text-slate-300 mt-2 font-medium">Visualizá en tiempo real conversaciones totales, prospectos calificados, citas agendadas y pagos recibidos.</p>
+                    <div class="mt-4 pt-3 border-t border-ft-border/60 text-xs font-semibold text-emerald-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Control operativo claro y medible desde cualquier lugar.
+                    </div>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="spotlight-card p-6 rounded-2xl bg-black border border-ft-border hover:border-ft-blue transition reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-xl font-bold mb-4 shadow-md">
+                        <i class="fa-solid fa-hand"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white">2. Intervención en Vivo</h3>
+                    <p class="text-sm text-slate-300 mt-2 font-medium">Revisá todas las charlas activas e interrumpi al bot con 1 solo toque (pausa manual) cuando desees tomar el control.</p>
+                    <div class="mt-4 pt-3 border-t border-ft-border/60 text-xs font-semibold text-emerald-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Atención personalizada e inmediata cuando la venta lo requiera.
+                    </div>
+                </div>
+
+                <!-- Módulo 3 -->
+                <div class="spotlight-card p-6 rounded-2xl bg-black border border-ft-border hover:border-ft-blue transition reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-xl font-bold mb-4 shadow-md">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white">3. Configuración Express</h3>
+                    <p class="text-sm text-slate-300 mt-2 font-medium">Conectá WhatsApp escaneando un código QR y configurá tu correo corporativo desde el panel.</p>
+                    <div class="mt-4 pt-3 border-t border-ft-border/60 text-xs font-semibold text-emerald-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Puesta en marcha rápida sin dependencias técnicas complejas.
+                    </div>
+                </div>
+
+                <!-- Módulo 4 -->
+                <div class="spotlight-card p-6 rounded-2xl bg-black border border-ft-border hover:border-ft-blue transition reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-xl font-bold mb-4 shadow-md">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white">4. Notificaciones Push</h3>
+                    <p class="text-sm text-slate-300 mt-2 font-medium">Recibí alertas sonoras instantáneas cuando un cliente pida hablar con un vendedor o realice una compra.</p>
+                    <div class="mt-4 pt-3 border-t border-ft-border/60 text-xs font-semibold text-emerald-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Cero demoras en la atención a prospectos de alta prioridad.
+                    </div>
+                </div>
+
+                <!-- Módulo 5 -->
+                <div class="spotlight-card p-6 rounded-2xl bg-black border border-ft-border hover:border-ft-blue transition md:col-span-2 lg:col-span-2 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-ft-blue/10 border border-ft-blue/30 text-ft-blue flex items-center justify-center text-xl font-bold mb-4 shadow-md">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white">5. Seguimiento Inteligente por Correo IA</h3>
+                    <p class="text-sm text-slate-300 mt-2 font-medium">Monitoreá los correos automáticos enviados, las tasas de apertura, entrega y las respuestas generadas por la IA para recuperar clientes que no finalizaron la compra en el chat.</p>
+                    <div class="mt-4 pt-3 border-t border-ft-border/60 text-xs font-semibold text-emerald-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Recuperá hasta un 35% de ventas perdidas sin carga adicional de trabajo.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 bg-black border-t border-ft-border text-center text-xs sm:text-sm text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-slate-200 font-bold">
+                <span class="text-base font-heading">WEBOT <span class="text-ft-blue">IA</span></span>
+                <span class="text-slate-600">|</span>
+                <span class="text-slate-400 font-normal">Desarrollado por Weblock Company LLC</span>
+            </div>
+            <div>
+                &copy; 2026 Weblock Company LLC. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS: PARTICULAS CON RED DE NODOS IA, ANIMACIONES SPOTLIGHT, SELECCIÓN DE PLANES Y REVEAL SCROLL -->
+    <script>
+        // 1. PARTICULAS CANVAS ANIMADAS CON RED DE CONEXIONES SUTIL
+        const canvas = document.getElementById('particles-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const maxParticles = 35;
+            const connectionDistance = 120;
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.5 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3
+                });
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < connectionDistance) {
+                            const opacity = (1 - dist / connectionDistance) * 0.15;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(0, 82, 255, ${opacity})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    ctx.fillStyle = 'rgba(0, 245, 160, 0.6)';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        }
+
+        // 2. SPOTLIGHT MOUSE TRACKING EN TARJETAS
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // 3. ANIMACIÓN DE SELECCIÓN EN TARJETAS DE PLANES AL HACER CLIC / TOCAR
+        const planCards = document.querySelectorAll('.plan-card');
+        planCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Quitar estado activo de otras tarjetas
+                planCards.forEach(c => {
+                    c.classList.remove('active-plan', 'plan-card-click-anim');
+                });
+
+                // Agregar resaltado y disparar animación de clic al tocar
+                card.classList.add('active-plan', 'plan-card-click-anim');
+
+                // Limpiar la clase de animación al finalizar para permitir re-dispararla si se toca de nuevo
+                setTimeout(() => {
+                    card.classList.remove('plan-card-click-anim');
+                }, 450);
+            });
+        });
+
+        // 4. ANIMACIÓN DE APARICIÓN AL HACER SCROLL (REVEAL)
+        function checkScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkScrollReveal);
+        window.addEventListener('load', checkScrollReveal);
+
+        // 5. Lógica del Conmutador de Precios (Mensual / Anual)
+        let isAnnual = false;
+        const toggleBtn = document.getElementById('billing-toggle');
+        const toggleCircle = document.getElementById('toggle-circle');
+
+        const labelMonthly = document.getElementById('label-monthly');
+        const labelAnnual = document.getElementById('label-annual');
+
+        const priceBasic = document.getElementById('price-basic');
+        const pricePro = document.getElementById('price-pro');
+        const priceEnterprise = document.getElementById('price-enterprise');
+
+        const unitBasic = document.getElementById('unit-basic');
+        const unitPro = document.getElementById('unit-pro');
+        const unitEnterprise = document.getElementById('unit-enterprise');
+
+        const periodBasic = document.getElementById('period-basic');
+        const periodPro = document.getElementById('period-pro');
+        const periodEnterprise = document.getElementById('period-enterprise');
+
+        const prices = {
+            basic: { monthly: 65, annualEquiv: 52, annualTotal: 624, savings: 156 },
+            pro: { monthly: 129, annualEquiv: 103, annualTotal: 1236, savings: 312 },
+            enterprise: { monthly: 299, annualEquiv: 239, annualTotal: 2868, savings: 720 }
+        };
+
+        function updatePrices() {
+            if (isAnnual) {
+                toggleCircle.classList.add('translate-x-6');
+                labelMonthly.classList.replace('text-white', 'text-slate-400');
+                labelAnnual.classList.replace('text-slate-400', 'text-white');
+
+                priceBasic.textContent = `$${prices.basic.savings}`;
+                unitBasic.textContent = "USD ahorrados / año";
+
+                pricePro.textContent = `$${prices.pro.savings}`;
+                unitPro.textContent = "USD ahorrados / año";
+
+                priceEnterprise.textContent = `$${prices.enterprise.savings}`;
+                unitEnterprise.textContent = "USD ahorrados / año";
+
+                periodBasic.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $156 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1">Facturado anualmente ($624 USD/año)</span>`;
+                
+                periodPro.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $312 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1">Facturado anualmente ($1.236 USD/año)</span>`;
+
+                periodEnterprise.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $720 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1">Facturado anualmente ($2.868 USD/año)</span>`;
+            } else {
+                toggleCircle.classList.remove('translate-x-6');
+                labelAnnual.classList.replace('text-white', 'text-slate-400');
+                labelMonthly.classList.replace('text-slate-400', 'text-white');
+
+                priceBasic.textContent = `$${prices.basic.monthly}`;
+                unitBasic.textContent = "USD / mes";
+
+                pricePro.textContent = `$${prices.pro.monthly}`;
+                unitPro.textContent = "USD / mes";
+
+                priceEnterprise.textContent = `$${prices.enterprise.monthly}`;
+                unitEnterprise.textContent = "USD / mes";
+
+                periodBasic.textContent = "Cobrado mensualmente";
+                periodPro.textContent = "Cobrado mensualmente";
+                periodEnterprise.textContent = "Cobrado mensualmente";
+            }
+            updateCalculator();
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            isAnnual = !isAnnual;
+            updatePrices();
+        });
+
+        labelMonthly.addEventListener('click', () => {
+            if (isAnnual) {
+                isAnnual = false;
+                updatePrices();
+            }
+        });
+
+        labelAnnual.addEventListener('click', () => {
+            if (!isAnnual) {
+                isAnnual = true;
+                updatePrices();
+            }
+        });
+
+        // 7. Lógica del Simulador de Facturación
+        const inputRevenue = document.getElementById('input-revenue');
+        const inputTicket = document.getElementById('input-ticket');
+
+        const labelRevenue = document.getElementById('label-revenue');
+        const labelTicket = document.getElementById('label-ticket');
+
+        const resCurrent = document.getElementById('res-current');
+        const resProjected = document.getElementById('res-projected');
+        const resIncrease = document.getElementById('res-increase');
+        const resProfit = document.getElementById('res-profit');
+
+        function updateCalculator() {
+            const revenue = parseInt(inputRevenue.value) || 5000;
+            const ticket = parseInt(inputTicket.value) || 50;
+
+            const currentSales = Math.max(1, Math.round(revenue / ticket));
+            const additionalSales = Math.max(1, Math.round(currentSales * 0.28));
+            const additionalRevenue = additionalSales * ticket;
+            const newTotalRevenue = revenue + additionalRevenue;
+
+            const activePlanCost = isAnnual ? prices.basic.annualEquiv : prices.basic.monthly;
+            const netProfit = additionalRevenue - activePlanCost;
+
+            labelRevenue.textContent = `$${revenue.toLocaleString()} USD`;
+            labelTicket.textContent = `$${ticket.toLocaleString()} USD`;
+
+            resCurrent.textContent = `$${revenue.toLocaleString()} USD`;
+            resProjected.textContent = `$${newTotalRevenue.toLocaleString()} USD`;
+            resIncrease.textContent = `+$${additionalRevenue.toLocaleString()} USD adicionales/mes`;
+            resProfit.textContent = `+$${netProfit.toLocaleString()} USD`;
+        }
+
+        inputRevenue.addEventListener('input', updateCalculator);
+        inputTicket.addEventListener('input', updateCalculator);
+
+        updatePrices();
+    </script>
+
+</body>
+</html>
