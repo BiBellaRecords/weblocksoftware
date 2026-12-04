@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/png" href="Logo.png">
     <title>WEBOT IA | Automatización Comercial con Inteligencia Artificial</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -364,7 +364,6 @@
                 <a href="#bot-de-prueba" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">Bot de Prueba</a>
                 <a href="#rubros" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">Rubros</a>
                 <a href="#planes" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">Planes y Precios</a>
-                <a href="#guia" class="hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">Guía</a>
                 <a href="#app-movil" class="app-movil-hidden hover:text-ft-blue transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ft-blue hover:after:w-full after:transition-all">App Móvil</a>
             </div>
 
@@ -1147,10 +1146,10 @@
         const periodEnterprise = document.getElementById('period-enterprise');
 
         const prices = {
-            basic: { monthly: 27, annualTotal: 259, savings: 259 },
-            starter: { monthly: 67, annualTotal: 642, savings: 624 },
-            pro: { monthly: 129, annualTotal: 312, savings: 1236 },
-            enterprise: { monthly: 299, annualEquiv: 239, annualTotal: 720, savings: 2868 }
+            basic: { monthly: 27, annualEquiv: 259 / 12, annualTotal: 259, savings: 259 },
+            starter: { monthly: 67, annualEquiv: 52, annualTotal: 624, savings: 642 },
+            pro: { monthly: 129, annualEquiv: 103, annualTotal: 1236, savings: 312 },
+            enterprise: { monthly: 299, annualEquiv: 239, annualTotal: 2868, savings: 720 }
         };
 
         function updatePrices() {
@@ -1159,19 +1158,19 @@
                 labelMonthly.classList.replace('text-white', 'text-slate-400');
                 labelAnnual.classList.replace('text-slate-400', 'text-white');
 
-                priceBasic.textContent = `$${prices.basic.savings}`;
+                priceBasic.textContent = `$${prices.basic.annualTotal}`;
                 unitBasic.textContent = "USD / año";
-                priceStarter.textContent = `$${prices.starter.savings}`;
+                priceStarter.textContent = `$${prices.starter.annualTotal}`;
                 unitStarter.textContent = "USD / año";
-                pricePro.textContent = `$${prices.pro.savings}`;
+                pricePro.textContent = `$${prices.pro.annualTotal}`;
                 unitPro.textContent = "USD / año";
-                priceEnterprise.textContent = `$${prices.enterprise.savings}`;
+                priceEnterprise.textContent = `$${prices.enterprise.annualTotal}`;
                 unitEnterprise.textContent = "USD / año";
 
-                periodBasic.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1">¡AHORRÁS $259 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1"></span>`;
-                periodStarter.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $644 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1"></span>`;
-                periodPro.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $1.239 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1"></span>`;
-                periodEnterprise.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $2.871 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1"></span>`;
+                periodBasic.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $259 USD!</span>`;
+                periodStarter.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $642 USD!</span>`;
+                periodPro.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $312 USD!</span>`;
+                periodEnterprise.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $720 USD!</span>`;
             } else {
                 toggleCircle.classList.remove('translate-x-6');
                 labelAnnual.classList.replace('text-white', 'text-slate-400');
