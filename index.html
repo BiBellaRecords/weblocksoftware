@@ -709,21 +709,59 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch pt-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch pt-4">
                 
-                <!-- 1. PLAN ESTÁNDAR / BÁSICO ($65 USD) -->
+                <!-- 1. PLAN BÁSICO ($27 USD) -->
                 <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="basic">
                     <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Emprendedores & pequeños negocios</div>
+                        <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Básico</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Para comenzar a automatizar la atención de tu negocio.</p>
+                        <div class="my-6">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-basic" class="text-5xl font-heading font-black text-white transition-all">$27</span>
+                                <span id="unit-basic" class="text-slate-400 text-sm font-semibold transition-all">USD / mes</span>
+                            </div>
+                            <div id="period-basic" class="text-xs text-slate-400 mt-1.5 font-bold transition-all">Cobrado mensualmente</div>
+                        </div>
+                        <ul class="space-y-3.5 text-xs sm:text-sm text-slate-200 mb-8 border-t border-ft-border pt-6">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ft-blue font-bold"></i><span><strong>Canal incluido:</strong> WhatsApp</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ft-blue font-bold"></i><span>Hasta <strong>1.700 respuestas IA</strong> / mes</span></li>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Agendamiento de citas y Links de pago</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Intervención en Vivo + Notificaciones Push</span>
+                            </li>
+                            <li class="app-movil-hidden flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Acceso Completo a App Móvil (iOS/Android)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-ft-blue font-bold"></i>
+                                <span>Soporte Estándar</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">Seleccionar Plan Starter</a>
+                </div>
+
+                <!-- 2. PLAN STARTER ($67 USD) -->
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="starter">
+                    <div>
                         <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pymes & Profesionales</div>
-                        <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Estándar / Básico</h3>
+                        <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Starter</h3>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1">Ideal para comercio local y servicios independientes.</p>
 
                         <div class="my-6">
                             <div class="flex items-baseline gap-1">
-                                <span id="price-basic" class="text-5xl font-heading font-black text-white transition-all">$65</span>
-                                <span id="unit-basic" class="text-slate-400 text-sm font-semibold transition-all">USD / mes</span>
+                                <span id="price-starter" class="text-5xl font-heading font-black text-white transition-all">$67</span>
+                                <span id="unit-starter" class="text-slate-400 text-sm font-semibold transition-all">USD / mes</span>
                             </div>
-                            <div id="period-basic" class="text-xs text-slate-400 mt-1.5 font-bold transition-all">Cobrado mensualmente</div>
+                            <div id="period-starter" class="text-xs text-slate-400 mt-1.5 font-bold transition-all">Cobrado mensualmente</div>
                         </div>
 
                         <ul class="space-y-3.5 text-xs sm:text-sm text-slate-200 mb-8 border-t border-ft-border pt-6">
@@ -733,7 +771,7 @@
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <i class="fa-solid fa-check text-ft-blue font-bold"></i>
-                                <span>Hasta <strong>4.000 respuestas IA</strong> / mes</span>
+                                <span>Hasta <strong>5.000 respuestas IA</strong> / mes</span>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <i class="fa-solid fa-check text-ft-blue font-bold"></i>
@@ -760,7 +798,7 @@
                     </a>
                 </div>
 
-                <!-- 2. PLAN PRO ($129 USD) -->
+                <!-- 3. PLAN PRO ($129 USD) -->
                 <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border active-plan relative flex flex-col justify-between shadow-2xl transition reveal z-10" data-plan="pro">
                     <div>
                         <div class="text-xs font-bold text-ft-blue uppercase tracking-wider">Empresas en Crecimiento</div>
@@ -809,11 +847,11 @@
                     </a>
                 </div>
 
-                <!-- 3. PLAN ENTERPRISE / WEBOT PRIME ($299 USD) -->
+                <!-- 4. PLAN ENTERPRISE / WEBOT PRIME ($299 USD) -->
                 <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="enterprise">
                     <div>
                         <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Franquicias & Multi-marca</div>
-                        <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Enterprise / Prime</h3>
+                        <h3 class="text-2xl font-heading font-extrabold text-white mt-1"> Prime</h3>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1">Para operaciones corporativas y alto volumen.</p>
 
                         <div class="my-6">
@@ -1093,19 +1131,23 @@
         const labelAnnual = document.getElementById('label-annual');
 
         const priceBasic = document.getElementById('price-basic');
+        const priceStarter = document.getElementById('price-starter');
         const pricePro = document.getElementById('price-pro');
         const priceEnterprise = document.getElementById('price-enterprise');
 
         const unitBasic = document.getElementById('unit-basic');
+        const unitStarter = document.getElementById('unit-starter');
         const unitPro = document.getElementById('unit-pro');
         const unitEnterprise = document.getElementById('unit-enterprise');
 
         const periodBasic = document.getElementById('period-basic');
+        const periodStarter = document.getElementById('period-starter');
         const periodPro = document.getElementById('period-pro');
         const periodEnterprise = document.getElementById('period-enterprise');
 
         const prices = {
-            basic: { monthly: 65, annualEquiv: 52, annualTotal: 624, savings: 156 },
+            basic: { monthly: 27, annualEquiv: 259 / 12, annualTotal: 259, savings: 259 },
+            starter: { monthly: 67, annualEquiv: 52, annualTotal: 624, savings: 642 },
             pro: { monthly: 129, annualEquiv: 103, annualTotal: 1236, savings: 312 },
             enterprise: { monthly: 299, annualEquiv: 239, annualTotal: 2868, savings: 720 }
         };
@@ -1118,17 +1160,16 @@
 
                 priceBasic.textContent = `$${prices.basic.savings}`;
                 unitBasic.textContent = "USD ahorrados / año";
-
+                priceStarter.textContent = `$${prices.starter.savings}`;
+                unitStarter.textContent = "USD ahorrados / año";
                 pricePro.textContent = `$${prices.pro.savings}`;
                 unitPro.textContent = "USD ahorrados / año";
-
                 priceEnterprise.textContent = `$${prices.enterprise.savings}`;
                 unitEnterprise.textContent = "USD ahorrados / año";
 
-                periodBasic.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $156 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1">Facturado anualmente ($624 USD/año)</span>`;
-                
+                periodBasic.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1">Plan anual: $259 USD/año</span>`;
+                periodStarter.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $156 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1">Facturado anualmente ($624 USD/año)</span>`;
                 periodPro.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $312 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1">Facturado anualmente ($1.236 USD/año)</span>`;
-
                 periodEnterprise.innerHTML = `<span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-md text-xs font-extrabold mt-1 animate-pulse">¡AHORRÁS $720 USD AL AÑO!</span><br><span class="text-slate-400 font-normal text-[11px] block mt-1">Facturado anualmente ($2.868 USD/año)</span>`;
             } else {
                 toggleCircle.classList.remove('translate-x-6');
@@ -1137,14 +1178,15 @@
 
                 priceBasic.textContent = `$${prices.basic.monthly}`;
                 unitBasic.textContent = "USD / mes";
-
+                priceStarter.textContent = `$${prices.starter.monthly}`;
+                unitStarter.textContent = "USD / mes";
                 pricePro.textContent = `$${prices.pro.monthly}`;
                 unitPro.textContent = "USD / mes";
-
                 priceEnterprise.textContent = `$${prices.enterprise.monthly}`;
                 unitEnterprise.textContent = "USD / mes";
 
                 periodBasic.textContent = "Cobrado mensualmente";
+                periodStarter.textContent = "Cobrado mensualmente";
                 periodPro.textContent = "Cobrado mensualmente";
                 periodEnterprise.textContent = "Cobrado mensualmente";
             }
@@ -1191,7 +1233,7 @@
             const additionalRevenue = additionalSales * ticket;
             const newTotalRevenue = revenue + additionalRevenue;
 
-            const activePlanCost = isAnnual ? prices.basic.annualEquiv : prices.basic.monthly;
+            const activePlanCost = isAnnual ? prices.basic.annualTotal / 12 : prices.basic.monthly;
             const netProfit = additionalRevenue - activePlanCost;
 
             labelRevenue.textContent = `$${revenue.toLocaleString()} USD`;
