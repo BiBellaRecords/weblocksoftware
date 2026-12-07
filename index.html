@@ -713,7 +713,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch pt-4">
                 
                 <!-- 1. PLAN BÁSICO ($27 USD) -->
-                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="basic">
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="basic" data-payment-url="https://mpago.la/1yRRsF8">
                     <div>
                         <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Emprendedores & pequeños negocios</div>
                         <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Básico</h3>
@@ -747,11 +747,11 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="#" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">Seleccionar Plan Basico</a>
+                    <a href="https://mpago.la/1yRRsF8" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">Seleccionar Plan Básico</a>
                 </div>
 
                 <!-- 2. PLAN STARTER ($67 USD) -->
-                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="starter">
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="starter" data-payment-url="https://mpago.la/1JLjG6C">
                     <div>
                         <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pymes & Profesionales</div>
                         <h3 class="text-2xl font-heading font-extrabold text-white mt-1">Starter</h3>
@@ -794,13 +794,13 @@
                         </ul>
                     </div>
 
-                    <a href="#" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">
+                    <a href="https://mpago.la/1JLjG6C" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">
                         Seleccionar Plan Starter
                     </a>
                 </div>
 
                 <!-- 3. PLAN PRO ($129 USD) -->
-                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border active-plan relative flex flex-col justify-between shadow-2xl transition reveal z-10" data-plan="pro">
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border active-plan relative flex flex-col justify-between shadow-2xl transition reveal z-10" data-plan="pro" data-payment-url="https://mpago.la/2hm7QF6">
                     <div>
                         <div class="text-xs font-bold text-ft-blue uppercase tracking-wider">Empresas en Crecimiento</div>
                         <h3 class="text-3xl font-heading font-extrabold text-white mt-1">Pro</h3>
@@ -843,13 +843,13 @@
                         </ul>
                     </div>
 
-                    <a href="#" class="w-full py-4 px-4 blue-gradient-btn text-white font-bold text-center text-sm sm:text-base rounded-xl shadow-lg">
+                    <a href="https://mpago.la/2hm7QF6" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-4 blue-gradient-btn text-white font-bold text-center text-sm sm:text-base rounded-xl shadow-lg">
                         Adquirir Plan Pro ($129 USD)
                     </a>
                 </div>
 
                 <!-- 4. PLAN ENTERPRISE / WEBOT PRIME ($299 USD) -->
-                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="enterprise">
+                <div class="plan-card spotlight-card bg-ft-card rounded-2xl p-8 border border-ft-border relative flex flex-col justify-between transition shadow-xl reveal" data-plan="enterprise" data-payment-url="https://mpago.la/1SKTYuw">
                     <div>
                         <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Franquicias & Multi-marca</div>
                         <h3 class="text-2xl font-heading font-extrabold text-white mt-1"> Prime</h3>
@@ -888,8 +888,8 @@
                         </ul>
                     </div>
 
-                    <a href="#" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">
-                        Contratar Plan Enterprise
+                    <a href="https://mpago.la/1SKTYuw" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-4 bg-ft-border hover:bg-slate-700 text-white font-bold text-center text-sm sm:text-base rounded-xl transition-all">
+                        Contratar Plan Prime
                     </a>
                 </div>
 
@@ -1093,19 +1093,19 @@
         // 3. ANIMACIÓN DE SELECCIÓN EN TARJETAS DE PLANES AL HACER CLIC / TOCAR
         const planCards = document.querySelectorAll('.plan-card');
         planCards.forEach(card => {
-            card.addEventListener('click', () => {
-                // Quitar estado activo de otras tarjetas
+            card.addEventListener('click', (event) => {
+                // Si se tocó el botón/enlace interno, dejar que abra su checkout normalmente.
+                if (event.target.closest('a, button')) return;
+
                 planCards.forEach(c => {
                     c.classList.remove('active-plan', 'plan-card-click-anim');
                 });
-
-                // Agregar resaltado y disparar animación de clic al tocar
                 card.classList.add('active-plan', 'plan-card-click-anim');
 
-                // Limpiar la clase de animación al finalizar para permitir re-dispararla si se toca de nuevo
+                // Abrir el pago correspondiente al tocar cualquier zona de la tarjeta.
                 setTimeout(() => {
-                    card.classList.remove('plan-card-click-anim');
-                }, 450);
+                    window.location.href = card.dataset.paymentUrl;
+                }, 180);
             });
         });
 
