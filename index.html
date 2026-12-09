@@ -1324,6 +1324,7 @@
         function mostrarErrorPago(mensaje,reintentar=false){errorPagoRegistro.textContent=mensaje;errorPagoRegistro.classList.remove('hidden');botonReintentarCard.classList.toggle('hidden',!reintentar);}
         function desmontarCardForm(){if(cardFormWEBOT&&typeof cardFormWEBOT.unmount==='function'){try{cardFormWEBOT.unmount();}catch(_){}}cardFormWEBOT=null;}
         function inicializarCardForm(){
+          let codigoSeguridadValidado=false;
           desmontarCardForm();
           if(!mpWEBOT||!checkoutActualId||!importeCheckoutActual)throw Error('No se pudo recuperar la contratación pendiente. Contactá a soporte antes de volver a registrarte.');
           errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');
@@ -1345,10 +1346,27 @@
             callbacks:{
               onFormMounted:error=>{
                 if(error){botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Formulario no disponible';mostrarErrorPago('No se pudo cargar el formulario seguro de Mercado Pago. Podés intentar cargarlo nuevamente.',true);return;}
-                botonPagoRegistro.disabled=false;botonPagoRegistro.textContent='Confirmar suscripción';
+                botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Ingresá y validá el código de seguridad';
+              },
+              onReady:()=>{
+                if(!codigoSeguridadValidado){botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Ingresá y validá el código de seguridad';}
+              },
+              onValidityChange:(error,field)=>{
+                if(field!=='securityCode')return;
+                const hayErrores=Array.isArray(error)?error.length>0:!!error;
+                codigoSeguridadValidado=!hayErrores;
+                botonPagoRegistro.disabled=!codigoSeguridadValidado;
+                botonPagoRegistro.textContent=codigoSeguridadValidado?'Confirmar suscripción':'Revisá el código de seguridad';
+                if(codigoSeguridadValidado)errorPagoRegistro.classList.add('hidden');
+              },
+              onError:()=>{
+                codigoSeguridadValidado=false;
+                botonPagoRegistro.disabled=true;
+                botonPagoRegistro.textContent='Revisá los datos de la tarjeta';
               },
               onSubmit:async event=>{
                 event.preventDefault();if(checkoutEnviado)return;
+                if(!codigoSeguridadValidado){mostrarErrorPago('Mercado Pago todavía no confirmó la validación del código de seguridad. Revisá el CVV antes de continuar.');return;}
                 errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');estadoPagoRegistro.classList.add('hidden');
                 let tokenTarjeta;
                 try{tokenTarjeta=cardFormWEBOT.getCardFormData().token;}catch(_){mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');return;}
