@@ -1351,14 +1351,31 @@
               onReady:()=>{
                 if(!codigoSeguridadValidado){botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Ingresá y validá el código de seguridad';}
               },
-              onValidityChange:(error,field)=>{
-                if(field!=='securityCode')return;
-                const hayErrores=Array.isArray(error)?error.length>0:!!error;
-                codigoSeguridadValidado=!hayErrores;
-                botonPagoRegistro.disabled=!codigoSeguridadValidado;
-                botonPagoRegistro.textContent=codigoSeguridadValidado?'Confirmar suscripción':'Revisá el código de seguridad';
-                if(codigoSeguridadValidado)errorPagoRegistro.classList.add('hidden');
-              },
+onValidityChange: (error, field) => {
+  const hayErrores = Array.isArray(error)
+    ? error.length > 0
+    : !!error;
+
+  console.info('[WEBOT MP] Validación:', {
+    field,
+    valido: !hayErrores,
+    cantidadErrores: Array.isArray(error)
+      ? error.length
+      : (error ? 1 : 0)
+  });
+
+  if (field !== 'securityCode') return;
+
+  codigoSeguridadValidado = !hayErrores;
+  botonPagoRegistro.disabled = !codigoSeguridadValidado;
+  botonPagoRegistro.textContent = codigoSeguridadValidado
+    ? 'Confirmar suscripción'
+    : 'Revisá el código de seguridad';
+
+  if (codigoSeguridadValidado) {
+    errorPagoRegistro.classList.add('hidden');
+  }
+},
               onError:()=>{
                 codigoSeguridadValidado=false;
                 botonPagoRegistro.disabled=true;
@@ -1369,8 +1386,26 @@
                 if(!codigoSeguridadValidado){mostrarErrorPago('Mercado Pago todavía no confirmó la validación del código de seguridad. Revisá el CVV antes de continuar.');return;}
                 errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');estadoPagoRegistro.classList.add('hidden');
                 let tokenTarjeta;
-                try{tokenTarjeta=cardFormWEBOT.getCardFormData().token;}catch(_){mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');return;}
-                if(!tokenTarjeta){mostrarErrorPago('Mercado Pago no pudo tokenizar la tarjeta. Revisá los datos ingresados.');return;}
+console.info('[WEBOT MP] Envío del formulario:', {
+  cvvValidado: codigoSeguridadValidado
+});
+
+try {
+  tokenTarjeta = cardFormWEBOT.getCardFormData().token;
+} catch (_) {
+  mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');
+  return;
+}
+
+console.info('[WEBOT MP] Token generado:', {
+  existe: Boolean(tokenTarjeta),
+  longitud: tokenTarjeta?.length || 0
+});
+
+if (!tokenTarjeta) {
+  mostrarErrorPago('Mercado Pago no pudo tokenizar la tarjeta. Revisá los datos ingresados.');
+  return;
+}
                 botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Procesando suscripción...';
                 estadoPagoRegistro.textContent='Estamos enviando la solicitud a Mercado Pago. No cierres esta ventana.';estadoPagoRegistro.classList.remove('hidden');
                 try{
