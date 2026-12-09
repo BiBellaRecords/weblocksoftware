@@ -1289,13 +1289,8 @@
         inputTicket.addEventListener('input', updateCalculator);
 
 
-        // 6. REGISTRO PREVIO Y REDIRECCIÓN A MERCADO PAGO
-        const enlacesPagoWEBOT = {
-            basic: 'https://mpago.la/1yRRsF8',
-            starter: 'https://mpago.la/1JLjG6C',
-            pro: 'https://mpago.la/2hm7QF6',
-            enterprise: 'https://mpago.la/1SKTYuw'
-        };
+        // 6. REGISTRO PREVIO Y CREACIÓN DEL CHECKOUT EN MERCADO PAGO
+        const idsPlanesWEBOT = { basic: 4, starter: 5, pro: 6, enterprise: 7 };
         const nombresPlanesWEBOT = { basic: 'Básico', starter: 'Starter', pro: 'Pro', enterprise: 'Prime' };
         const modalRegistroPlan = document.getElementById('registro-plan-modal');
         const formRegistroPlan = document.getElementById('registro-plan-form');
@@ -1312,7 +1307,7 @@
             enlace.addEventListener('click', event => {
                 event.preventDefault();
                 const plan = enlace.dataset.contratarPlan;
-                if (!enlacesPagoWEBOT[plan]) return;
+                if (!idsPlanesWEBOT[plan]) return;
                 planContratacionSeleccionado = plan;
                 document.getElementById('registro-plan-seleccionado').textContent = `Plan seleccionado: ${nombresPlanesWEBOT[plan]}`;
                 errorRegistroPlan.textContent = '';
@@ -1340,16 +1335,20 @@
             botonRegistroPlan.disabled = true;
             botonRegistroPlan.textContent = 'Registrando datos...';
             try {
-                const respuesta = await fetch('https://bot.weblocksoftware.online/api/registro-previo', {
+                const respuesta = await fetch('https://bot.weblocksoftware.online/api/mercadopago/registro-previo', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, telefono, plan: planContratacionSeleccionado })
+                    body: JSON.stringify({
+                        email,
+                        telefono,
+                        plan_id: idsPlanesWEBOT[planContratacionSeleccionado]
+                    })
                 });
                 const resultado = await respuesta.json().catch(() => ({}));
-                if (!respuesta.ok || resultado.status !== 'ok') {
-                    throw new Error(resultado.message || 'No se pudieron registrar tus datos. Intentá nuevamente.');
+                if (!respuesta.ok || resultado.status !== 'ok' || !resultado.checkout_url) {
+                    throw new Error(resultado.message || 'No se pudo iniciar el pago. Intentá nuevamente.');
                 }
-                window.location.assign(enlacesPagoWEBOT[planContratacionSeleccionado]);
+                window.location.assign(resultado.checkout_url);
             } catch (error) {
                 errorRegistroPlan.textContent = error.message || 'Ocurrió un error al registrar tus datos. Intentá nuevamente.';
                 errorRegistroPlan.classList.remove('hidden');
