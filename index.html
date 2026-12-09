@@ -1316,7 +1316,7 @@
         const formularioTarjeta=document.getElementById('form-checkout');
         const botonPagoRegistro=document.getElementById('form-checkout__submit');
         const botonReintentarCard=document.getElementById('registro-plan-reintentar');
-        let planContratacionSeleccionado=null,checkoutActualId=null,importeCheckoutActual=null;
+        let planContratacionSeleccionado=null,checkoutActualId=null,importeCheckoutActual=null,importeTokenizacionActual=null;
         let mpWEBOT=null,cardFormWEBOT=null,checkoutEnviado=false;
         if(toggleBtn&&toggleBtn.parentElement)toggleBtn.parentElement.classList.add('hidden');
         isAnnual=false;
@@ -1325,10 +1325,10 @@
         function desmontarCardForm(){if(cardFormWEBOT&&typeof cardFormWEBOT.unmount==='function'){try{cardFormWEBOT.unmount();}catch(_){}}cardFormWEBOT=null;}
         function inicializarCardForm(){
           desmontarCardForm();
-          if(!mpWEBOT||!checkoutActualId||!importeCheckoutActual)throw Error('No se pudo recuperar la contratación pendiente. Contactá a soporte antes de volver a registrarte.');
+          if(!mpWEBOT||!checkoutActualId||!importeTokenizacionActual)throw Error('No se pudo recuperar la contratación pendiente. Contactá a soporte antes de volver a registrarte.');
           errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');
           cardFormWEBOT=mpWEBOT.cardForm({
-            amount:String(importeCheckoutActual),iframe:true,
+            amount:String(importeTokenizacionActual),iframe:true,
             form:{
               id:'form-checkout',
               cardholderName:{id:'form-checkout__cardholderName',placeholder:'Nombre que figura en la tarjeta'},
@@ -1383,7 +1383,7 @@
           catch(_){mostrarErrorPago('No se pudo cargar el formulario de Mercado Pago. Actualizá la página o contactá a soporte.',true);}
         });
         function reiniciarModalRegistro(){
-          desmontarCardForm();checkoutActualId=null;importeCheckoutActual=null;checkoutEnviado=false;
+          desmontarCardForm();checkoutActualId=null;importeCheckoutActual=null;importeTokenizacionActual=null;checkoutEnviado=false;
           pasoDatosRegistro.classList.remove('hidden');pasoPagoRegistro.classList.add('hidden');formularioTarjeta.classList.remove('hidden');
           formRegistroPlan.reset();formularioTarjeta.reset();errorRegistroPlan.textContent='';errorRegistroPlan.classList.add('hidden');
           errorPagoRegistro.textContent='';errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');
@@ -1418,6 +1418,7 @@
             if(!respuesta.ok||resultado.status!=='ok'||!resultado.checkout_id||!Number.isFinite(Number(resultado.importe))||resultado.moneda!=='ARS')throw Error(resultado.mensaje||resultado.message||'No se pudo registrar la contratación. Intentá nuevamente.');
             checkoutActualId=resultado.checkout_id;importeCheckoutActual=Number(resultado.importe);
             const importeAMostrar=planContratacionSeleccionado==='test'?Number(resultado.importe_primer_cobro):importeCheckoutActual;
+            importeTokenizacionActual=importeAMostrar;
             if(!Number.isFinite(importeAMostrar)||importeAMostrar<=0)throw Error('No pudimos verificar el importe del primer cobro. Contactá a soporte antes de continuar.');
             document.getElementById('form-checkout__cardholderEmail').value=email;
             document.getElementById('registro-plan-importe').textContent=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:2,maximumFractionDigits:2}).format(importeAMostrar)+(planContratacionSeleccionado==='test'?' — único cobro':' / mes');
