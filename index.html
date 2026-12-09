@@ -1350,7 +1350,8 @@
                 event.preventDefault();if(checkoutEnviado)return;
                 errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');estadoPagoRegistro.classList.add('hidden');
                 let tokenTarjeta;
-                try{tokenTarjeta=cardFormWEBOT.getCardFormData().token;}catch(_){mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');return;}
+                try{tokenTarjeta=cardFormWEBOT.getCardFormData().token;}catch(_){console.warn('[WEBOT MP] getCardFormData falló:',{tokenGenerado:false});mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');return;}
+                console.info('[WEBOT MP] getCardFormData finalizó:',{tokenGenerado:!!tokenTarjeta});
                 if(!tokenTarjeta){mostrarErrorPago('Mercado Pago no pudo tokenizar la tarjeta. Revisá los datos ingresados.');return;}
                 botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Procesando suscripción...';
                 estadoPagoRegistro.textContent='Estamos enviando la solicitud a Mercado Pago. No cierres esta ventana.';estadoPagoRegistro.classList.remove('hidden');
