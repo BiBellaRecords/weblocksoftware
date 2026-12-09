@@ -1343,6 +1343,9 @@
             },
             callbacks:{
               onFormMounted:error=>{if(error)mostrarErrorPago('No se pudo cargar el formulario seguro de Mercado Pago. Podés intentar cargarlo nuevamente.',true);},
+              onValidityChange:(error,field)=>{const codigos=Array.isArray(error)?error.map(item=>item&&item.code).filter(Boolean):[];console.warn('[WEBOT MP] Validación CardForm:',{field:field||'no informado',codigos});},
+              onCardTokenReceived:(error,data)=>{console.info('[WEBOT MP] Resultado tokenización CardForm:',{error:!!error,tokenGenerado:!!(data&&data.token)});},
+              onError:error=>{const cantidad=Array.isArray(error)?error.length:0;console.warn('[WEBOT MP] Error SDK CardForm:',{cantidad});},
               onSubmit:async event=>{
                 event.preventDefault();if(checkoutEnviado)return;
                 errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');estadoPagoRegistro.classList.add('hidden');
