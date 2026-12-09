@@ -1049,8 +1049,8 @@
           <div class="rounded-xl border border-ft-blue/40 bg-ft-blue/10 p-4"><p class="text-xs font-bold uppercase tracking-wide text-blue-300">Importe de tu suscripción</p><p id="registro-plan-importe" class="mt-1 text-2xl font-extrabold text-white"></p><p id="registro-plan-frecuencia" class="mt-1 text-xs text-slate-300">Cobro recurrente mensual en pesos argentinos (ARS).</p></div>
           <form id="form-checkout" class="mt-5 space-y-4">
             <div><label for="form-checkout__cardholderName" class="mb-1 block text-sm font-semibold text-slate-200">Nombre y apellido del titular</label><input type="text" id="form-checkout__cardholderName" name="cardholderName" autocomplete="cc-name" required class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white outline-none focus:border-ft-blue"></div>
-            <div><label class="mb-1 block text-sm font-semibold text-slate-200">Número de tarjeta</label><div id="form-checkout__cardNumber" class="min-h-12 w-full rounded-lg border border-ft-border bg-black px-3 py-3"></div></div>
-            <div class="grid grid-cols-2 gap-3"><div><label class="mb-1 block text-sm font-semibold text-slate-200">Vencimiento</label><div id="form-checkout__expirationDate" class="min-h-12 w-full rounded-lg border border-ft-border bg-black px-3 py-3"></div></div><div><label class="mb-1 block text-sm font-semibold text-slate-200">Código de seguridad</label><div id="form-checkout__securityCode" class="min-h-12 w-full rounded-lg border border-ft-border bg-black px-3 py-3"></div></div></div>
+            <div><label class="mb-1 block text-sm font-semibold text-slate-200">Número de tarjeta</label><div id="form-checkout__cardNumber" class="h-9 min-h-9 w-full overflow-hidden rounded-lg border border-ft-border bg-black px-2 py-1"></div></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="mb-1 block text-sm font-semibold text-slate-200">Vencimiento</label><div id="form-checkout__expirationDate" class="h-9 min-h-9 w-full overflow-hidden rounded-lg border border-ft-border bg-black px-2 py-1"></div></div><div><label class="mb-1 block text-sm font-semibold text-slate-200">Código de seguridad</label><div id="form-checkout__securityCode" class="h-9 min-h-9 w-full overflow-hidden rounded-lg border border-ft-border bg-black px-2 py-1"></div></div></div>
             <div><label for="form-checkout__issuer" class="mb-1 block text-sm font-semibold text-slate-200">Banco emisor</label><select id="form-checkout__issuer" name="issuer" class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white"></select></div>
             <div><label for="form-checkout__installments" class="mb-1 block text-sm font-semibold text-slate-200">Cuotas</label><select id="form-checkout__installments" name="installments" class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white"></select></div>
             <div><label for="form-checkout__identificationType" class="mb-1 block text-sm font-semibold text-slate-200">Tipo de documento</label><select id="form-checkout__identificationType" name="identificationType" class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white"></select></div>
@@ -1316,7 +1316,7 @@
         const formularioTarjeta=document.getElementById('form-checkout');
         const botonPagoRegistro=document.getElementById('form-checkout__submit');
         const botonReintentarCard=document.getElementById('registro-plan-reintentar');
-        let planContratacionSeleccionado=null,checkoutActualId=null,importeCheckoutActual=null;
+        let planContratacionSeleccionado=null,checkoutActualId=null,importeCheckoutActual=null,importeTokenizacionActual=null;
         let mpWEBOT=null,cardFormWEBOT=null,checkoutEnviado=false;
         if(toggleBtn&&toggleBtn.parentElement)toggleBtn.parentElement.classList.add('hidden');
         isAnnual=false;
@@ -1325,16 +1325,16 @@
         function desmontarCardForm(){if(cardFormWEBOT&&typeof cardFormWEBOT.unmount==='function'){try{cardFormWEBOT.unmount();}catch(_){}}cardFormWEBOT=null;}
         function inicializarCardForm(){
           desmontarCardForm();
-          if(!mpWEBOT||!checkoutActualId||!importeCheckoutActual)throw Error('No se pudo recuperar la contratación pendiente. Contactá a soporte antes de volver a registrarte.');
+          if(!mpWEBOT||!checkoutActualId||!importeTokenizacionActual)throw Error('No se pudo recuperar la contratación pendiente. Contactá a soporte antes de volver a registrarte.');
           errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');
           cardFormWEBOT=mpWEBOT.cardForm({
-            amount:String(importeCheckoutActual),iframe:true,
+            amount:String(importeTokenizacionActual),iframe:true,
             form:{
               id:'form-checkout',
               cardholderName:{id:'form-checkout__cardholderName',placeholder:'Nombre que figura en la tarjeta'},
-              cardNumber:{id:'form-checkout__cardNumber',placeholder:'Número de tarjeta'},
-              expirationDate:{id:'form-checkout__expirationDate',placeholder:'MM/AA'},
-              securityCode:{id:'form-checkout__securityCode',placeholder:'CVV'},
+              cardNumber:{id:'form-checkout__cardNumber',placeholder:'Número de tarjeta',style:{color:'#FFFFFF',placeholderColor:'#A3A3A3',fontSize:'16px',fontFamily:'Arial, sans-serif',fontWeight:'600',height:'100%',width:'100%',padding:'0'}},
+              expirationDate:{id:'form-checkout__expirationDate',placeholder:'MM/AA',style:{color:'#FFFFFF',placeholderColor:'#A3A3A3',fontSize:'16px',fontFamily:'Arial, sans-serif',fontWeight:'600',height:'100%',width:'100%',padding:'0'}},
+              securityCode:{id:'form-checkout__securityCode',placeholder:'CVV',style:{color:'#FFFFFF',placeholderColor:'#A3A3A3',fontSize:'16px',fontFamily:'Arial, sans-serif',fontWeight:'600',height:'100%',width:'100%',padding:'0'}},
               issuer:{id:'form-checkout__issuer',placeholder:'Banco emisor'},
               installments:{id:'form-checkout__installments',placeholder:'Cuotas'},
               identificationType:{id:'form-checkout__identificationType',placeholder:'Tipo de documento'},
@@ -1343,11 +1343,12 @@
             },
             callbacks:{
               onFormMounted:error=>{if(error)mostrarErrorPago('No se pudo cargar el formulario seguro de Mercado Pago. Podés intentar cargarlo nuevamente.',true);},
-              onSubmit:async event=>{
+                                                        onSubmit:async event=>{
                 event.preventDefault();if(checkoutEnviado)return;
                 errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');estadoPagoRegistro.classList.add('hidden');
                 let tokenTarjeta;
-                try{tokenTarjeta=cardFormWEBOT.getCardFormData().token;}catch(_){mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');return;}
+                try{tokenTarjeta=cardFormWEBOT.getCardFormData().token;}catch(_){console.warn('[WEBOT MP] getCardFormData falló:',{tokenGenerado:false});mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');return;}
+                console.info('[WEBOT MP] getCardFormData finalizó:',{tokenGenerado:!!tokenTarjeta});
                 if(!tokenTarjeta){mostrarErrorPago('Mercado Pago no pudo tokenizar la tarjeta. Revisá los datos ingresados.');return;}
                 botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Procesando suscripción...';
                 estadoPagoRegistro.textContent='Estamos enviando la solicitud a Mercado Pago. No cierres esta ventana.';estadoPagoRegistro.classList.remove('hidden');
@@ -1383,7 +1384,7 @@
           catch(_){mostrarErrorPago('No se pudo cargar el formulario de Mercado Pago. Actualizá la página o contactá a soporte.',true);}
         });
         function reiniciarModalRegistro(){
-          desmontarCardForm();checkoutActualId=null;importeCheckoutActual=null;checkoutEnviado=false;
+          desmontarCardForm();checkoutActualId=null;importeCheckoutActual=null;importeTokenizacionActual=null;checkoutEnviado=false;
           pasoDatosRegistro.classList.remove('hidden');pasoPagoRegistro.classList.add('hidden');formularioTarjeta.classList.remove('hidden');
           formRegistroPlan.reset();formularioTarjeta.reset();errorRegistroPlan.textContent='';errorRegistroPlan.classList.add('hidden');
           errorPagoRegistro.textContent='';errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');
@@ -1418,6 +1419,7 @@
             if(!respuesta.ok||resultado.status!=='ok'||!resultado.checkout_id||!Number.isFinite(Number(resultado.importe))||resultado.moneda!=='ARS')throw Error(resultado.mensaje||resultado.message||'No se pudo registrar la contratación. Intentá nuevamente.');
             checkoutActualId=resultado.checkout_id;importeCheckoutActual=Number(resultado.importe);
             const importeAMostrar=planContratacionSeleccionado==='test'?Number(resultado.importe_primer_cobro):importeCheckoutActual;
+            importeTokenizacionActual=importeAMostrar;
             if(!Number.isFinite(importeAMostrar)||importeAMostrar<=0)throw Error('No pudimos verificar el importe del primer cobro. Contactá a soporte antes de continuar.');
             document.getElementById('form-checkout__cardholderEmail').value=email;
             document.getElementById('registro-plan-importe').textContent=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:2,maximumFractionDigits:2}).format(importeAMostrar)+(planContratacionSeleccionado==='test'?' — único cobro':' / mes');
