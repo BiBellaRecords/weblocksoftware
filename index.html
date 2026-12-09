@@ -893,15 +893,15 @@
                 </div>
 
 
-                <!-- ACCESO TEMPORAL PARA PROBAR EL CHECKOUT ALOJADO DE MERCADO PAGO -->
+                <!-- ACCESO TEMPORAL PARA PROBAR EL CHECKOUT INTEGRADO -->
                 <div class="mt-8 mx-auto w-full max-w-md plan-card spotlight-card bg-ft-card rounded-2xl p-6 border border-ft-border relative flex flex-col justify-between shadow-xl reveal">
                     <div class="text-center">
                         <div class="text-xs font-bold text-ft-blue uppercase tracking-wider">Prueba de integración</div>
                         <h3 class="text-xl font-heading font-extrabold text-white mt-1">Mercado Pago</h3>
-                        <p class="text-sm text-slate-300 mt-2">Probá el checkout oficial de suscripciones de Mercado Pago.</p>
+                        <p class="text-sm text-slate-300 mt-2">Probá el formulario de tarjeta integrado de WEBOT.</p>
                     </div>
-                    <a href="https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=26eeb3ec4d31458d8fba60c5a2fcc04d" target="_blank" rel="noopener noreferrer" class="mt-5 w-full py-4 px-4 blue-gradient-btn text-white font-bold text-center text-sm sm:text-base rounded-xl shadow-lg">
-                        Probar suscripción en Mercado Pago
+                    <a href="#registro-plan" data-contratar-plan="test" class="js-contratar-plan mt-5 w-full py-4 px-4 blue-gradient-btn text-white font-bold text-center text-sm sm:text-base rounded-xl shadow-lg">
+                        Iniciar prueba de pago integrado
                     </a>
                 </div>
             </div>
@@ -1046,7 +1046,7 @@
           <p id="registro-plan-error" class="hidden text-sm text-red-400" role="alert"></p><button id="registro-plan-submit" type="submit" class="blue-gradient-btn w-full rounded-xl px-4 py-3 font-bold text-white">Continuar al pago</button><p class="text-center text-xs text-slate-400">Tus datos se utilizarán para registrar tu suscripción en WEBOT.</p>
         </form></div>
         <div id="registro-plan-pago" class="hidden mt-5">
-          <div class="rounded-xl border border-ft-blue/40 bg-ft-blue/10 p-4"><p class="text-xs font-bold uppercase tracking-wide text-blue-300">Importe de tu suscripción</p><p id="registro-plan-importe" class="mt-1 text-2xl font-extrabold text-white"></p><p class="mt-1 text-xs text-slate-300">Cobro recurrente mensual en pesos argentinos (ARS).</p></div>
+          <div class="rounded-xl border border-ft-blue/40 bg-ft-blue/10 p-4"><p class="text-xs font-bold uppercase tracking-wide text-blue-300">Importe de tu suscripción</p><p id="registro-plan-importe" class="mt-1 text-2xl font-extrabold text-white"></p><p id="registro-plan-frecuencia" class="mt-1 text-xs text-slate-300">Cobro recurrente mensual en pesos argentinos (ARS).</p></div>
           <form id="form-checkout" class="mt-5 space-y-4">
             <div><label for="form-checkout__cardholderName" class="mb-1 block text-sm font-semibold text-slate-200">Nombre y apellido del titular</label><input type="text" id="form-checkout__cardholderName" name="cardholderName" autocomplete="cc-name" required class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white outline-none focus:border-ft-blue"></div>
             <div><label class="mb-1 block text-sm font-semibold text-slate-200">Número de tarjeta</label><div id="form-checkout__cardNumber" class="min-h-12 w-full rounded-lg border border-ft-border bg-black px-3 py-3"></div></div>
@@ -1302,8 +1302,8 @@
 
 
         // 6. REGISTRO PREVIO Y CHECKOUT CON TOKENIZACIÓN SEGURA DE MERCADO PAGO
-        const idsPlanesWEBOT={basic:4,starter:5,pro:6,enterprise:7};
-        const nombresPlanesWEBOT={basic:'Básico',starter:'Starter',pro:'Pro',enterprise:'Prime'};
+        const idsPlanesWEBOT={basic:4,starter:5,pro:6,enterprise:7,test:8};
+        const nombresPlanesWEBOT={basic:'Básico',starter:'Starter',pro:'Pro',enterprise:'Prime',test:'Prueba Mercado Pago'};
         const URL_API_WEBOT='https://bot.weblocksoftware.online/api/mercadopago';
         const modalRegistroPlan=document.getElementById('registro-plan-modal');
         const formRegistroPlan=document.getElementById('registro-plan-form');
@@ -1395,6 +1395,7 @@
           event.preventDefault();const plan=enlace.dataset.contratarPlan;if(!idsPlanesWEBOT[plan])return;
           reiniciarModalRegistro();planContratacionSeleccionado=plan;
           document.getElementById('registro-plan-seleccionado').textContent='Plan seleccionado: '+nombresPlanesWEBOT[plan];
+          document.getElementById('registro-plan-frecuencia').textContent=plan==='test'?'Este plan tiene un único cobro en pesos argentinos (ARS).':'Cobro recurrente mensual en pesos argentinos (ARS).';
           modalRegistroPlan.classList.remove('hidden');modalRegistroPlan.classList.add('flex');document.getElementById('registro-plan-email').focus();
         }));
         document.getElementById('registro-plan-cerrar').addEventListener('click',cerrarModalRegistroPlan);
@@ -1416,8 +1417,10 @@
             const resultado=await respuesta.json().catch(()=>({}));
             if(!respuesta.ok||resultado.status!=='ok'||!resultado.checkout_id||!Number.isFinite(Number(resultado.importe))||resultado.moneda!=='ARS')throw Error(resultado.mensaje||resultado.message||'No se pudo registrar la contratación. Intentá nuevamente.');
             checkoutActualId=resultado.checkout_id;importeCheckoutActual=Number(resultado.importe);
+            const importeAMostrar=planContratacionSeleccionado==='test'?Number(resultado.importe_primer_cobro):importeCheckoutActual;
+            if(!Number.isFinite(importeAMostrar)||importeAMostrar<=0)throw Error('No pudimos verificar el importe del primer cobro. Contactá a soporte antes de continuar.');
             document.getElementById('form-checkout__cardholderEmail').value=email;
-            document.getElementById('registro-plan-importe').textContent=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(importeCheckoutActual)+' / mes';
+            document.getElementById('registro-plan-importe').textContent=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:2,maximumFractionDigits:2}).format(importeAMostrar)+(planContratacionSeleccionado==='test'?' — único cobro':' / mes');
             pasoDatosRegistro.classList.add('hidden');pasoPagoRegistro.classList.remove('hidden');
             try{inicializarCardForm();}catch(_){mostrarErrorPago('Tus datos quedaron registrados, pero no pudimos cargar el formulario de Mercado Pago. Podés reintentar sin volver a registrarte.',true);}
           }catch(error){mostrarErrorRegistro(error.message||'Ocurrió un error al registrar tus datos. Intentá nuevamente.');botonRegistroPlan.disabled=false;botonRegistroPlan.textContent='Continuar al pago';}
