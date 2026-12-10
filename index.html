@@ -1038,7 +1038,7 @@
     <!-- REGISTRO PREVIO A LA CONTRATACIÓN -->
     <div id="registro-plan-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="registro-plan-titulo">
       <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-ft-border bg-ft-card p-6 shadow-2xl">
-        <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-wider text-ft-blue">WEBOT IA</p><h2 id="registro-plan-titulo" class="mt-1 text-2xl font-heading font-extrabold text-white">Continuar con tu plan</h2><p class="mt-2 text-sm text-slate-300">Completá tus datos y los de tu tarjeta para activar la suscripción.</p></div><button type="button" id="registro-plan-cerrar" class="text-2xl leading-none text-slate-400 hover:text-white" aria-label="Cerrar">&times;</button></div>
+        <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-wider text-ft-blue">WEBOT IA</p><h2 id="registro-plan-titulo" class="mt-1 text-2xl font-heading font-extrabold text-white">Continuar con tu plan</h2><p class="mt-2 text-sm text-slate-300">Completá tus datos para continuar al pago seguro de Mercado Pago.</p></div><button type="button" id="registro-plan-cerrar" class="text-2xl leading-none text-slate-400 hover:text-white" aria-label="Cerrar">&times;</button></div>
         <p id="registro-plan-seleccionado" class="mt-4 rounded-lg border border-ft-border bg-black/40 px-3 py-2 text-sm font-bold text-white"></p>
         <div id="registro-plan-datos"><form id="registro-plan-form" class="mt-5 space-y-4">
           <div><label for="registro-plan-email" class="mb-1 block text-sm font-semibold text-slate-200">Correo electrónico</label><input id="registro-plan-email" name="email" type="email" autocomplete="email" required maxlength="255" class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white outline-none focus:border-ft-blue" placeholder="tu@email.com"></div>
@@ -1047,23 +1047,16 @@
         </form></div>
         <div id="registro-plan-pago" class="hidden mt-5">
           <div class="rounded-xl border border-ft-blue/40 bg-ft-blue/10 p-4"><p class="text-xs font-bold uppercase tracking-wide text-blue-300">Importe de tu suscripción</p><p id="registro-plan-importe" class="mt-1 text-2xl font-extrabold text-white"></p><p id="registro-plan-frecuencia" class="mt-1 text-xs text-slate-300">Cobro recurrente mensual en pesos argentinos (ARS).</p></div>
-          <form id="form-checkout" class="mt-5 space-y-4">
-            <div><label for="form-checkout__cardholderName" class="mb-1 block text-sm font-semibold text-slate-200">Nombre y apellido del titular</label><input type="text" id="form-checkout__cardholderName" name="cardholderName" autocomplete="cc-name" required class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white outline-none focus:border-ft-blue"></div>
-            <div><label class="mb-1 block text-sm font-semibold text-slate-200">Número de tarjeta</label><div id="form-checkout__cardNumber" class="relative h-9 min-h-9 w-full rounded-lg border border-ft-border bg-black px-2 py-1"></div></div>
-            <div class="grid grid-cols-2 gap-3"><div><label class="mb-1 block text-sm font-semibold text-slate-200">Vencimiento</label><div id="form-checkout__expirationDate" class="relative h-9 min-h-9 w-full rounded-lg border border-ft-border bg-black px-2 py-1"></div></div><div><label class="mb-1 block text-sm font-semibold text-slate-200">Código de seguridad</label><div id="form-checkout__securityCode" class="relative h-9 min-h-9 w-full rounded-lg border border-ft-border bg-black px-2 py-1"></div></div></div>
-            <div><label for="form-checkout__issuer" class="mb-1 block text-sm font-semibold text-slate-200">Banco emisor</label><select id="form-checkout__issuer" name="issuer" class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white"></select></div>
-            <div><label for="form-checkout__installments" class="mb-1 block text-sm font-semibold text-slate-200">Cuotas</label><select id="form-checkout__installments" name="installments" class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white"></select></div>
-            <div><label for="form-checkout__identificationType" class="mb-1 block text-sm font-semibold text-slate-200">Tipo de documento</label><select id="form-checkout__identificationType" name="identificationType" class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white"></select></div>
-            <div><label for="form-checkout__identificationNumber" class="mb-1 block text-sm font-semibold text-slate-200">Número de documento</label><input type="text" id="form-checkout__identificationNumber" name="identificationNumber" autocomplete="off" required class="w-full rounded-lg border border-ft-border bg-black px-4 py-3 text-white outline-none focus:border-ft-blue"></div>
-            <input type="hidden" id="form-checkout__cardholderEmail" name="cardholderEmail"><p id="registro-plan-pago-error" class="hidden text-sm text-red-400" role="alert"></p>
-            <button id="registro-plan-reintentar" type="button" class="hidden w-full rounded-xl border border-ft-blue px-4 py-3 font-bold text-ft-blue hover:bg-ft-blue/10">Volver a cargar el formulario de tarjeta</button>
-            <p id="registro-plan-pago-status" class="hidden text-sm text-slate-200" role="status"></p><button id="form-checkout__submit" type="submit" class="blue-gradient-btn w-full rounded-xl px-4 py-3 font-bold text-white">Confirmar suscripción</button><p class="text-center text-xs text-slate-400">Los datos de tu tarjeta se ingresan en campos seguros de Mercado Pago. WEBOT recibe únicamente el token de la tarjeta.</p>
-          </form>
+          <div class="mt-5 space-y-4">
+            <p class="text-sm text-slate-300">Al continuar, te enviaremos a Mercado Pago para completar el pago de forma segura. WEBOT no recibe ni almacena los datos de tu tarjeta.</p>
+            <p id="registro-plan-pago-error" class="hidden text-sm text-red-400" role="alert"></p>
+            <p id="registro-plan-pago-status" class="hidden text-sm text-slate-200" role="status"></p>
+            <button id="registro-plan-ir-pago" type="button" class="blue-gradient-btn w-full rounded-xl px-4 py-3 font-bold text-white">Ir a Mercado Pago</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <script src="https://sdk.mercadopago.com/js/v2"></script>
     <!-- JS: PARTICULAS CON RED DE NODOS IA, ANIMACIONES SPOTLIGHT, SELECCIÓN DE PLANES Y REVEAL SCROLL -->
     <script>
         // 1. PARTICULAS CANVAS ANIMADAS CON RED DE CONEXIONES SUTIL
@@ -1301,9 +1294,9 @@
         inputTicket.addEventListener('input', updateCalculator);
 
 
-        // 6. REGISTRO PREVIO Y CHECKOUT CON TOKENIZACIÓN SEGURA DE MERCADO PAGO
-        const idsPlanesWEBOT={basic:4,starter:5,pro:6,enterprise:7,test:8};
-        const nombresPlanesWEBOT={basic:'Básico',starter:'Starter',pro:'Pro',enterprise:'Prime',test:'Prueba Mercado Pago'};
+        // 6. REGISTRO PREVIO Y CHECKOUT ALOJADO DE MERCADO PAGO
+        const idsPlanesWEBOT={basic:4,starter:5,pro:6,enterprise:7};
+        const nombresPlanesWEBOT={basic:'Básico',starter:'Starter',pro:'Pro',enterprise:'Prime'};
         const URL_API_WEBOT='https://bot.weblocksoftware.online/api/mercadopago';
         const modalRegistroPlan=document.getElementById('registro-plan-modal');
         const formRegistroPlan=document.getElementById('registro-plan-form');
@@ -1313,174 +1306,146 @@
         const pasoPagoRegistro=document.getElementById('registro-plan-pago');
         const errorPagoRegistro=document.getElementById('registro-plan-pago-error');
         const estadoPagoRegistro=document.getElementById('registro-plan-pago-status');
-        const formularioTarjeta=document.getElementById('form-checkout');
-        const botonPagoRegistro=document.getElementById('form-checkout__submit');
-        const botonReintentarCard=document.getElementById('registro-plan-reintentar');
-        let planContratacionSeleccionado=null,checkoutActualId=null,importeCheckoutActual=null;
-        let mpWEBOT=null,cardFormWEBOT=null,checkoutEnviado=false;
+        const botonIrPago=document.getElementById('registro-plan-ir-pago');
+        let planContratacionSeleccionado=null,checkoutActualId=null,checkoutEnviado=false;
         if(toggleBtn&&toggleBtn.parentElement)toggleBtn.parentElement.classList.add('hidden');
         isAnnual=false;
-        function mostrarErrorRegistro(mensaje){errorRegistroPlan.textContent=mensaje;errorRegistroPlan.classList.remove('hidden');}
-        function mostrarErrorPago(mensaje,reintentar=false){errorPagoRegistro.textContent=mensaje;errorPagoRegistro.classList.remove('hidden');botonReintentarCard.classList.toggle('hidden',!reintentar);}
-        function desmontarCardForm(){if(cardFormWEBOT&&typeof cardFormWEBOT.unmount==='function'){try{cardFormWEBOT.unmount();}catch(_){}}cardFormWEBOT=null;}
-        function inicializarCardForm(){
-          let codigoSeguridadValidado=false;
-          desmontarCardForm();
-          if(!mpWEBOT||!checkoutActualId||!importeCheckoutActual)throw Error('No se pudo recuperar la contratación pendiente. Contactá a soporte antes de volver a registrarte.');
-          errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');
-          botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Cargando formulario seguro...';
-          cardFormWEBOT=mpWEBOT.cardForm({
-            amount:String(importeCheckoutActual),iframe:true,
-            form:{
-              id:'form-checkout',
-              cardholderName:{id:'form-checkout__cardholderName',placeholder:'Nombre que figura en la tarjeta'},
-              cardNumber:{id:'form-checkout__cardNumber',placeholder:'Número de tarjeta'},
-              expirationDate:{id:'form-checkout__expirationDate',placeholder:'MM/AA'},
-              securityCode:{id:'form-checkout__securityCode',placeholder:'CVV'},
-              issuer:{id:'form-checkout__issuer',placeholder:'Banco emisor'},
-              installments:{id:'form-checkout__installments',placeholder:'Cuotas'},
-              identificationType:{id:'form-checkout__identificationType',placeholder:'Tipo de documento'},
-              identificationNumber:{id:'form-checkout__identificationNumber',placeholder:'Número de documento'},
-              cardholderEmail:{id:'form-checkout__cardholderEmail'}
-            },
-            callbacks:{
-              onFormMounted:error=>{
-                if(error){botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Formulario no disponible';mostrarErrorPago('No se pudo cargar el formulario seguro de Mercado Pago. Podés intentar cargarlo nuevamente.',true);return;}
-                botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Ingresá y validá el código de seguridad';
-              },
-              onReady:()=>{
-                if(!codigoSeguridadValidado){botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Ingresá y validá el código de seguridad';}
-              },
-onValidityChange: (error, field) => {
-  const hayErrores = Array.isArray(error)
-    ? error.length > 0
-    : !!error;
 
-  console.info('[WEBOT MP] Validación:', {
-    field,
-    valido: !hayErrores,
-    cantidadErrores: Array.isArray(error)
-      ? error.length
-      : (error ? 1 : 0)
-  });
-
-  if (field !== 'securityCode') return;
-
-  codigoSeguridadValidado = !hayErrores;
-  botonPagoRegistro.disabled = !codigoSeguridadValidado;
-  botonPagoRegistro.textContent = codigoSeguridadValidado
-    ? 'Confirmar suscripción'
-    : 'Revisá el código de seguridad';
-
-  if (codigoSeguridadValidado) {
-    errorPagoRegistro.classList.add('hidden');
-  }
-},
-              onError:()=>{
-                codigoSeguridadValidado=false;
-                botonPagoRegistro.disabled=true;
-                botonPagoRegistro.textContent='Revisá los datos de la tarjeta';
-              },
-              onSubmit:async event=>{
-                event.preventDefault();if(checkoutEnviado)return;
-                if(!codigoSeguridadValidado){mostrarErrorPago('Mercado Pago todavía no confirmó la validación del código de seguridad. Revisá el CVV antes de continuar.');return;}
-                errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');estadoPagoRegistro.classList.add('hidden');
-                let tokenTarjeta;
-console.info('[WEBOT MP] Envío del formulario:', {
-  cvvValidado: codigoSeguridadValidado
-});
-
-try {
-  tokenTarjeta = cardFormWEBOT.getCardFormData().token;
-} catch (_) {
-  mostrarErrorPago('No se pudieron validar los datos de la tarjeta. Revisalos e intentá nuevamente.');
-  return;
-}
-
-console.info('[WEBOT MP] Token generado:', {
-  existe: Boolean(tokenTarjeta),
-  longitud: tokenTarjeta?.length || 0
-});
-
-if (!tokenTarjeta) {
-  mostrarErrorPago('Mercado Pago no pudo tokenizar la tarjeta. Revisá los datos ingresados.');
-  return;
-}
-                botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Procesando suscripción...';
-                estadoPagoRegistro.textContent='Estamos enviando la solicitud a Mercado Pago. No cierres esta ventana.';estadoPagoRegistro.classList.remove('hidden');
-                try{
-                  const respuesta=await fetch(URL_API_WEBOT+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({checkout_id:checkoutActualId,card_token_id:tokenTarjeta})});
-                  const resultado=await respuesta.json().catch(()=>({}));
-                  if(!respuesta.ok||resultado.status!=='ok'){
-                    const mensaje=resultado.mensaje||resultado.message||'Mercado Pago no pudo crear la suscripción.';
-                    const requiereRevision=/no vuelvas|verificaci[oó]n|soporte|revisi[oó]n|duplicad/i.test(mensaje);
-                    estadoPagoRegistro.classList.add('hidden');
-                    if(requiereRevision){checkoutEnviado=true;formularioTarjeta.classList.add('hidden');mostrarErrorPago(mensaje+' No vuelvas a enviar el pago para evitar una suscripción duplicada.');}
-                    else{
-                      botonPagoRegistro.disabled=false;botonPagoRegistro.textContent='Reintentar con la tarjeta';
-                      try{inicializarCardForm();mostrarErrorPago(mensaje+' Si fue un rechazo de tarjeta, revisá los datos e intentá nuevamente.');}
-                      catch(_){mostrarErrorPago(mensaje+' No se pudo recargar el formulario. Podés intentarlo nuevamente.',true);}
-                    }
-                    return;
-                  }
-                  checkoutEnviado=true;formularioTarjeta.querySelectorAll('input,select,button').forEach(campo=>campo.disabled=true);
-                  botonPagoRegistro.textContent='Solicitud enviada';
-                  estadoPagoRegistro.textContent=(resultado.mensaje||'La suscripción fue creada y está pendiente de confirmación.')+' El código de activación se enviará únicamente cuando Mercado Pago confirme el primer pago.';
-                  estadoPagoRegistro.classList.remove('hidden');
-                }catch(_){
-                  checkoutEnviado=true;formularioTarjeta.classList.add('hidden');botonPagoRegistro.disabled=true;botonPagoRegistro.textContent='Solicitud enviada';estadoPagoRegistro.classList.add('hidden');
-                  mostrarErrorPago('No pudimos confirmar la respuesta del servidor. No vuelvas a intentar el pago: contactá a soporte para verificar el estado y evitar una suscripción duplicada.');
-                }finally{tokenTarjeta=null;}
-              }
-            }
-          });
+        function mostrarErrorRegistro(mensaje){
+          errorRegistroPlan.textContent=mensaje;
+          errorRegistroPlan.classList.remove('hidden');
         }
-        botonReintentarCard.addEventListener('click',()=>{
-          try{formularioTarjeta.classList.remove('hidden');botonPagoRegistro.disabled=false;botonPagoRegistro.textContent='Confirmar suscripción';inicializarCardForm();}
-          catch(_){mostrarErrorPago('No se pudo cargar el formulario de Mercado Pago. Actualizá la página o contactá a soporte.',true);}
-        });
+        function mostrarErrorPago(mensaje){
+          errorPagoRegistro.textContent=mensaje;
+          errorPagoRegistro.classList.remove('hidden');
+        }
         function reiniciarModalRegistro(){
-          desmontarCardForm();checkoutActualId=null;importeCheckoutActual=null;checkoutEnviado=false;
-          pasoDatosRegistro.classList.remove('hidden');pasoPagoRegistro.classList.add('hidden');formularioTarjeta.classList.remove('hidden');
-          formRegistroPlan.reset();formularioTarjeta.reset();errorRegistroPlan.textContent='';errorRegistroPlan.classList.add('hidden');
-          errorPagoRegistro.textContent='';errorPagoRegistro.classList.add('hidden');botonReintentarCard.classList.add('hidden');
-          estadoPagoRegistro.textContent='';estadoPagoRegistro.classList.add('hidden');botonRegistroPlan.disabled=false;botonRegistroPlan.textContent='Continuar al pago';
-          botonPagoRegistro.disabled=false;botonPagoRegistro.textContent='Confirmar suscripción';
+          checkoutActualId=null;
+          checkoutEnviado=false;
+          pasoDatosRegistro.classList.remove('hidden');
+          pasoPagoRegistro.classList.add('hidden');
+          formRegistroPlan.reset();
+          errorRegistroPlan.textContent='';
+          errorRegistroPlan.classList.add('hidden');
+          errorPagoRegistro.textContent='';
+          errorPagoRegistro.classList.add('hidden');
+          estadoPagoRegistro.textContent='';
+          estadoPagoRegistro.classList.add('hidden');
+          botonRegistroPlan.disabled=false;
+          botonRegistroPlan.textContent='Continuar al pago';
+          botonIrPago.disabled=false;
+          botonIrPago.textContent='Ir a Mercado Pago';
         }
-        function cerrarModalRegistroPlan(){modalRegistroPlan.classList.add('hidden');modalRegistroPlan.classList.remove('flex');reiniciarModalRegistro();}
+        function cerrarModalRegistroPlan(){
+          modalRegistroPlan.classList.add('hidden');
+          modalRegistroPlan.classList.remove('flex');
+          reiniciarModalRegistro();
+        }
+
         document.querySelectorAll('.js-contratar-plan').forEach(enlace=>enlace.addEventListener('click',event=>{
-          event.preventDefault();const plan=enlace.dataset.contratarPlan;if(!idsPlanesWEBOT[plan])return;
-          reiniciarModalRegistro();planContratacionSeleccionado=plan;
+          event.preventDefault();
+          const plan=enlace.dataset.contratarPlan;
+          if(!Object.prototype.hasOwnProperty.call(idsPlanesWEBOT,plan))return;
+          reiniciarModalRegistro();
+          planContratacionSeleccionado=plan;
           document.getElementById('registro-plan-seleccionado').textContent='Plan seleccionado: '+nombresPlanesWEBOT[plan];
-          document.getElementById('registro-plan-frecuencia').textContent=plan==='test'?'Este plan tiene un único cobro en pesos argentinos (ARS).':'Cobro recurrente mensual en pesos argentinos (ARS).';
-          modalRegistroPlan.classList.remove('hidden');modalRegistroPlan.classList.add('flex');document.getElementById('registro-plan-email').focus();
+          document.getElementById('registro-plan-frecuencia').textContent='Cobro recurrente mensual en pesos argentinos (ARS).';
+          modalRegistroPlan.classList.remove('hidden');
+          modalRegistroPlan.classList.add('flex');
+          document.getElementById('registro-plan-email').focus();
         }));
+
         document.getElementById('registro-plan-cerrar').addEventListener('click',cerrarModalRegistroPlan);
-        modalRegistroPlan.addEventListener('click',event=>{if(event.target===modalRegistroPlan)cerrarModalRegistroPlan();});
-        document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modalRegistroPlan.classList.contains('hidden'))cerrarModalRegistroPlan();});
+        modalRegistroPlan.addEventListener('click',event=>{
+          if(event.target===modalRegistroPlan)cerrarModalRegistroPlan();
+        });
+        document.addEventListener('keydown',event=>{
+          if(event.key==='Escape'&&!modalRegistroPlan.classList.contains('hidden'))cerrarModalRegistroPlan();
+        });
+
         formRegistroPlan.addEventListener('submit',async event=>{
-          event.preventDefault();if(!planContratacionSeleccionado)return;
+          event.preventDefault();
+          if(!planContratacionSeleccionado)return;
           const email=document.getElementById('registro-plan-email').value.trim().toLowerCase();
           const telefono=document.getElementById('registro-plan-telefono').value.trim();
-          errorRegistroPlan.classList.add('hidden');botonRegistroPlan.disabled=true;botonRegistroPlan.textContent='Verificando y registrando...';
+          errorRegistroPlan.classList.add('hidden');
+          botonRegistroPlan.disabled=true;
+          botonRegistroPlan.textContent='Verificando y registrando...';
+
           try{
-            if(typeof MercadoPago!=='function')throw Error('No se pudo cargar Mercado Pago. Actualizá la página e intentá nuevamente.');
-            if(!mpWEBOT){
-              const respuestaConfig=await fetch(URL_API_WEBOT+'/config');const config=await respuestaConfig.json().catch(()=>({}));
-              if(!respuestaConfig.ok||!config.public_key)throw Error('La configuración de Mercado Pago no está disponible. Intentá más tarde.');
-              mpWEBOT=new MercadoPago(config.public_key,{locale:'es-AR'});
-            }
-            const respuesta=await fetch(URL_API_WEBOT+'/registro-previo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,telefono,plan_id:idsPlanesWEBOT[planContratacionSeleccionado]})});
+            const respuesta=await fetch(URL_API_WEBOT+'/registro-previo',{
+              method:'POST',
+              headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({
+                email,
+                telefono,
+                plan_id:idsPlanesWEBOT[planContratacionSeleccionado]
+              })
+            });
             const resultado=await respuesta.json().catch(()=>({}));
-            if(!respuesta.ok||resultado.status!=='ok'||!resultado.checkout_id||!Number.isFinite(Number(resultado.importe))||resultado.moneda!=='ARS')throw Error(resultado.mensaje||resultado.message||'No se pudo registrar la contratación. Intentá nuevamente.');
-            checkoutActualId=resultado.checkout_id;importeCheckoutActual=Number(resultado.importe);
-            const importeAMostrar=planContratacionSeleccionado==='test'?Number(resultado.importe_primer_cobro):importeCheckoutActual;
-            if(!Number.isFinite(importeAMostrar)||importeAMostrar<=0)throw Error('No pudimos verificar el importe del primer cobro. Contactá a soporte antes de continuar.');
-            document.getElementById('form-checkout__cardholderEmail').value=email;
-            document.getElementById('registro-plan-importe').textContent=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:2,maximumFractionDigits:2}).format(importeAMostrar)+(planContratacionSeleccionado==='test'?' — único cobro':' / mes');
-            pasoDatosRegistro.classList.add('hidden');pasoPagoRegistro.classList.remove('hidden');
-            try{inicializarCardForm();}catch(_){mostrarErrorPago('Tus datos quedaron registrados, pero no pudimos cargar el formulario de Mercado Pago. Podés reintentar sin volver a registrarte.',true);}
-          }catch(error){mostrarErrorRegistro(error.message||'Ocurrió un error al registrar tus datos. Intentá nuevamente.');botonRegistroPlan.disabled=false;botonRegistroPlan.textContent='Continuar al pago';}
+            if(!respuesta.ok||resultado.status!=='ok'||!resultado.checkout_id||
+               !Number.isFinite(Number(resultado.importe))||resultado.moneda!=='ARS'){
+              throw Error(resultado.message||resultado.mensaje||'No se pudo registrar la contratación. Intentá nuevamente.');
+            }
+
+            checkoutActualId=resultado.checkout_id;
+            document.getElementById('registro-plan-importe').textContent=
+              new Intl.NumberFormat('es-AR',{
+                style:'currency',
+                currency:'ARS',
+                minimumFractionDigits:2,
+                maximumFractionDigits:2
+              }).format(Number(resultado.importe))+' / mes';
+
+            pasoDatosRegistro.classList.add('hidden');
+            pasoPagoRegistro.classList.remove('hidden');
+            botonIrPago.disabled=false;
+            botonIrPago.textContent='Ir a Mercado Pago';
+          }catch(error){
+            mostrarErrorRegistro(error.message||'Ocurrió un error al registrar tus datos. Intentá nuevamente.');
+            botonRegistroPlan.disabled=false;
+            botonRegistroPlan.textContent='Continuar al pago';
+          }
+        });
+
+        botonIrPago.addEventListener('click',async()=>{
+          if(!checkoutActualId||checkoutEnviado)return;
+          checkoutEnviado=true;
+          botonIrPago.disabled=true;
+          botonIrPago.textContent='Preparando pago seguro...';
+          errorPagoRegistro.classList.add('hidden');
+          estadoPagoRegistro.textContent='Estamos preparando tu suscripción. No cierres esta ventana.';
+          estadoPagoRegistro.classList.remove('hidden');
+
+          try{
+            const respuesta=await fetch(URL_API_WEBOT+'/checkout',{
+              method:'POST',
+              headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({checkout_id:checkoutActualId})
+            });
+            const resultado=await respuesta.json().catch(()=>({}));
+            if(!respuesta.ok||resultado.status!=='ok'||!resultado.init_point){
+              const mensaje=resultado.message||resultado.mensaje||'No pudimos iniciar el pago alojado.';
+              throw Error(mensaje);
+            }
+
+            const destino=new URL(resultado.init_point);
+            const hostPermitido=destino.protocol==='https:'&&(
+              destino.hostname==='mercadopago.com.ar'||
+              destino.hostname.endsWith('.mercadopago.com.ar')||
+              destino.hostname==='mercadopago.com'||
+              destino.hostname.endsWith('.mercadopago.com')
+            );
+            if(!hostPermitido)throw Error('El enlace de pago recibido no pertenece a Mercado Pago. Contactá a soporte.');
+
+            estadoPagoRegistro.textContent='Redirigiendo a Mercado Pago. El código de activación se enviará únicamente cuando se confirme el primer pago.';
+            window.location.assign(destino.href);
+          }catch(error){
+            estadoPagoRegistro.classList.add('hidden');
+            mostrarErrorPago(error.message||'No pudimos confirmar el inicio del pago. Contactá a soporte antes de volver a intentarlo.');
+            botonIrPago.disabled=true;
+            botonIrPago.textContent='Verificación pendiente';
+          }
         });
 
         updatePrices();
